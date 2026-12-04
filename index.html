@@ -434,7 +434,7 @@ hr.rule{border:none;border-top:1px solid #3a2e16;margin:28px 0}
 .wm-ri b{display:block;font-family:"Cinzel",serif;color:#3a2410;font-size:14px}
 .wm-ri span{font-size:12px;color:#6b5030}
 /* popover panels */
-.wm-pop{position:absolute;top:62px;right:10px;width:260px;max-width:calc(100vw - 20px);background:#f4e8cc;border:1px solid #6b4b1f;border-radius:12px;padding:14px;z-index:25;display:none;box-shadow:0 6px 24px rgba(0,0,0,.5);color:#2b1d0e;font-size:14px}
+.wm-pop{position:absolute;top:62px;right:10px;width:260px;max-height:calc(100% - 80px);overflow-y:auto;max-width:calc(100vw - 20px);background:#f4e8cc;border:1px solid #6b4b1f;border-radius:12px;padding:14px;z-index:25;display:none;box-shadow:0 6px 24px rgba(0,0,0,.5);color:#2b1d0e;font-size:14px}
 .wm-pop.on{display:block}
 .wm-pop h4{font-family:"Cinzel",serif;font-size:13px;color:#3a2410;letter-spacing:1px;margin-bottom:10px;text-transform:uppercase}
 .wm-tog{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #dcc99e;cursor:pointer}
@@ -452,13 +452,39 @@ hr.rule{border:none;border-top:1px solid #3a2e16;margin:28px 0}
 #wm-meas{position:absolute;left:10px;bottom:14px;background:rgba(244,232,204,.97);border:1px solid #6b4b1f;border-radius:10px;padding:10px 12px;z-index:20;display:none;color:#2b1d0e;font-size:13px;min-width:200px;box-shadow:0 4px 16px rgba(0,0,0,.45)}
 #wm-meas.on{display:block}
 #wm-meas b{font-family:"Cinzel",serif;font-size:15px;color:#3a2410}
-#wm-meas .row{display:flex;justify-content:space-between;gap:16px;margin-top:3px}
+#wm-meas .row{display:flex;justify-content:space-between;gap:10px;margin-top:3px}
+#wm-meas .row>span:last-child{text-align:right}
+#wm-meas{max-width:min(280px,calc(100% - 110px));box-sizing:border-box}
 #wm-meas .acts{display:flex;gap:6px;margin-top:8px}
 #wm-meas .acts button{flex:1;padding:7px;border-radius:6px;border:1px solid #6b4b1f;background:#e8d7b0;color:#3a2410;font-size:12px;cursor:pointer}
 #wm-scale{position:absolute;right:12px;bottom:14px;z-index:15;pointer-events:none;color:#fff8e8;font-family:"Cinzel",serif;font-size:11px;text-shadow:0 0 3px #000,0 0 3px #000;text-align:center}
 #wm-scale .bar{height:6px;border:2px solid #fff8e8;border-top:none;box-shadow:0 1px 2px #000;margin-top:2px}
 #wm-hint{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:#3a2410;color:#f0cc70;border:1px solid #f0cc70;border-radius:20px;padding:8px 16px;font-size:13px;z-index:22;display:none;white-space:nowrap;font-family:"Cinzel",serif}
 #wm-hint.on{display:block}
+/* ---- map lenses ---- */
+#wm-lens *{vector-effect:non-scaling-stroke}
+#wm-lens .tap{pointer-events:none}
+.wm-lz-line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#wm-lov{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#wm-lov>*{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer}
+.wm-zl{white-space:nowrap;font-family:"Cinzel",serif;font-weight:700;font-size:11px;padding:2px 7px;border-radius:9px;background:rgba(43,29,14,.82);color:#fff3d0;border:1px solid rgba(240,204,112,.7);box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.wm-zl.trade{border-color:#f2c230}.wm-zl.sea{border-color:#7fd3ff;color:#dff4ff}.wm-zl.smug{border-color:#b04ae0;color:#f0dcff}
+.wm-zl.dng{border-color:#e05030;color:#ffd8cc;background:rgba(70,12,6,.85)}.wm-zl.clim{border-color:#9cc4e4}.wm-zl.rel{border-color:#e8d08a}
+.wm-zl.fac{border-color:#d0a0ff}.wm-zl.lng{border-color:#a0e0b0}.wm-zl.rum{border-color:#e01010;color:#ffd0d0;font-size:10px}.wm-zl.war{border-color:#c8b890;font-style:italic}
+.wm-res{width:26px;height:26px;border-radius:50%;background:#f4e8cc;border:2px solid #3a2410;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.55)}
+.wm-res.inline{position:static;transform:none;display:inline-flex;width:20px;height:20px;font-size:11px;margin-right:8px;vertical-align:middle;box-shadow:none}
+.wm-war{font-size:17px;color:#f4e8cc;text-shadow:0 0 3px #000,0 0 6px #000}.wm-war.now{color:#ff4a3a}
+.wm-holy{font-size:18px;color:#ffe9a0;text-shadow:0 0 3px #3a2410,0 0 7px #3a2410}
+.wm-climbadge{left:50%!important;top:66px!important;transform:translateX(-50%)!important;background:#3a2410;color:#f0cc70;border:1px solid #f0cc70;border-radius:16px;padding:4px 12px;font-family:"Cinzel",serif;font-size:12px;white-space:nowrap;pointer-events:none!important}
+#wm-lenspill{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:15;background:#3a2410;color:#f0cc70;border:1px solid #f0cc70;border-radius:18px;padding:7px 16px;font-family:"Cinzel",serif;font-size:13px;cursor:pointer;display:none;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.5)}
+#wm-wrap.measuring #wm-lenspill,#wm-wrap.pinning #wm-lenspill{display:none!important}
+#wm-lenses{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+#wm-lenses button{background:#efe0bd;border:1px solid #b89a62;border-radius:8px;padding:7px 4px;font-size:12px;color:#2b1d0e;cursor:pointer;font-family:inherit}
+#wm-lenses button.on{background:#7a4f1c;color:#fff3d0;border-color:#7a4f1c}
+.wm-climsel{display:flex;gap:8px;margin:6px 0}.wm-climsel select{flex:1;padding:8px;border-radius:8px;border:1px solid #8a6a32;background:#fff8e8;font-size:14px;color:#2b1d0e}
+.wm-risk{font-size:12px}
+.wm-m-clim{font-size:12px;color:#7a5a2c}.wm-m-clim a{color:#7a4f1c}
+#wm-m-modes{flex-wrap:wrap}
 #wm-sync{position:absolute;left:12px;bottom:14px;z-index:14;font-size:11px;color:#fff8e8;text-shadow:0 0 3px #000;pointer-events:none;display:flex;align-items:center;gap:6px}
 #wm-sync i{width:8px;height:8px;border-radius:50%;background:#8a7035;display:inline-block}
 #wm-sync.live i{background:#5ac85a}
@@ -1334,9 +1360,11 @@ body.wm-on #btt{display:none!important}
   <div id="wm-stage">
     <img id="wm-img" alt="World map" decoding="async"/>
     <img id="wm-borders" alt="" decoding="async"/>
-    <svg id="wm-svg" viewBox="0 0 1536 1024" preserveAspectRatio="none"><g id="wm-roads"></g><g id="wm-mline"></g></svg>
+    <svg id="wm-svg" viewBox="0 0 1536 1024" preserveAspectRatio="none"><defs><radialGradient id="wm-rumgrad"><stop offset="0" stop-color="#e01010" stop-opacity=".75"/><stop offset=".55" stop-color="#e01010" stop-opacity=".35"/><stop offset="1" stop-color="#e01010" stop-opacity="0"/></radialGradient></defs><g id="wm-roads"></g><g id="wm-lens"></g><g id="wm-mline"></g></svg>
   </div>
+  <div id="wm-lov"></div>
   <div id="wm-ov"></div>
+  <div id="wm-lenspill"></div>
   <div id="wm-bar">
     <input id="wm-q" type="search" placeholder="Search the map&hellip;" autocomplete="off"/>
     <button class="wm-tb" id="wm-b-layers" title="Layers">&#9776;</button>
@@ -1349,9 +1377,10 @@ body.wm-on #btt{display:none!important}
   <div class="wm-pop" id="wm-p-layers">
     <h4>Map Layers</h4>
     <div class="wm-tog on" data-layer="labels"><span>Place names</span><span class="wm-sw"></span></div>
-    <div class="wm-tog on" data-layer="borders"><span>Political borders</span><span class="wm-sw"></span></div>
     <div class="wm-tog on" data-layer="marks"><span>Landmarks</span><span class="wm-sw"></span></div>
     <div class="wm-tog on" data-layer="roads"><span>Roads &amp; tracks</span><span class="wm-sw"></span></div>
+    <h4 style="margin-top:10px">Map lens <small style="font-weight:400;opacity:.7">(one at a time)</small></h4>
+    <div id="wm-lenses"></div>
   </div>
   <div class="wm-pop" id="wm-p-legend">
     <h4>Legend</h4>
@@ -1365,7 +1394,7 @@ body.wm-on #btt{display:none!important}
     <div class="wm-leg"><i style="background:#f0cc70;border-radius:50%;width:14px;height:14px;border:2px solid #3a2410"></i>Landmark</div>
     <div class="wm-leg"><i style="background:#c0283e;border:1px solid #f0cc70"></i>The party</div>
     <div class="wm-note">Tap any name for its card. Smaller places appear as you zoom in. The map is roughly 400&nbsp;km across.</div>
-    <div class="wm-note" style="opacity:.7">Version: build 7 (4 Dec)</div>
+    <div class="wm-note" style="opacity:.7">Version: build 8 (4 Dec)</div>
   </div>
   <div class="wm-pop" id="wm-p-dm">
     <h4>DM Controls</h4>
@@ -1377,7 +1406,7 @@ body.wm-on #btt{display:none!important}
   <div id="wm-hint"></div>
   <div id="wm-meas">
     <b id="wm-m-km">Tap the map to start</b>
-    <div id="wm-m-modes"><button data-m="foot">&#128694; Foot</button><button data-m="horse">&#128014; Horse</button><button data-m="cart">&#128763; Cart</button></div>
+    <div id="wm-m-modes"><button data-m="foot">&#128694; Foot</button><button data-m="horse">&#128014; Horse</button><button data-m="cart">&#128763; Cart</button><button data-m="safe">&#128737; Safest</button></div>
     <label><input type="checkbox" id="wm-m-roads" checked> Follow roads</label>
     <div id="wm-m-rows"></div>
     <div class="acts"><button id="wm-m-undo">Undo</button><button id="wm-m-clear">Clear</button><button id="wm-m-done">Done</button></div>
@@ -3150,11 +3179,16 @@ function wmInit(){
   g.innerHTML=svg;
   wmBuildOverlay();
   wmApplyLayers();
+  try{const l=localStorage.getItem('wp_wm_lens');wm.lens=WM_LENSES.some(x=>x[0]===l)?l:'politics';}catch(e){wm.lens='politics';}
+  document.getElementById('wm-lenses').innerHTML=WM_LENSES.map(([k,n])=>`<button data-l="${k}">${n}</button>`).join('');
+  document.querySelectorAll('#wm-lenses button').forEach(b=>b.addEventListener('click',()=>{wmSetLens(b.dataset.l);wmClosePops();}));
+  document.getElementById('wm-lenspill').addEventListener('click',e=>{e.stopPropagation();wmOpenLensInfo();});
   wmGestures(wrap);
   wmUI();
   const go=()=>{wm.fitted=1;wmFit();wmRender();};
   if(img.complete&&img.naturalWidth)go();else{img.addEventListener('load',go,{once:true});go();}
   window.addEventListener('resize',()=>{if(document.body.classList.contains('wm-on')){const c=wm.s/wm.fit;wmFit(true);wm.s=Math.max(wm.fit,wm.fit*c);wmClamp();wmRender();}});
+  wmLensDraw();
   wmSyncStart();
 }
 
@@ -3195,6 +3229,7 @@ function wmRender(){
     o.e.style.left=x+'px';o.e.style.top=y+'px';
     if(o.rot)o.e.style.transform=`translate(-50%,-50%) rotate(${-o.rot}deg)`;
   });
+  wmLensPos(u);
   // party
   const pe=document.getElementById('wm-party'),pin=wm.remote.pin;
   if(pin&&pin.x!=null&&!pin.hidden){pe.style.display='flex';pe.style.left=(pin.x*u+wm.tx)+'px';pe.style.top=(pin.y*u+wm.ty)+'px';}else pe.style.display='none';
@@ -3243,7 +3278,7 @@ function wmFlyTo(x,y,zoomUnitPx){
 function wmGestures(wrap){
   const pts=new Map();let start=null,pinch=null,moved=false,downT=0,lastTap=0;
   wrap.addEventListener('pointerdown',e=>{
-    if(e.target.closest('#wm-bar,#wm-res,.wm-pop,#wm-card,#wm-meas'))return;
+    if(e.target.closest('#wm-bar,#wm-res,.wm-pop,#wm-card,#wm-meas,#wm-lenspill'))return;
     wrap.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
     if(pts.size===1){start={x:e.clientX,y:e.clientY,tx:wm.tx,ty:wm.ty,target:e.target};moved=false;downT=performance.now();}
     if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),s:wm.s,mx:(a[0]+b[0])/2,my:(a[1]+b[1])/2,tx:wm.tx,ty:wm.ty};moved=true;}
@@ -3293,7 +3328,10 @@ function wmTap(target,cx,cy){
   // tap near a settlement icon opens it
   let best=null,bd=1e9;const u=wm.s*WM_PX;
   WM.places.forEach(p=>{const d=Math.hypot((p.x-x)*u,(p.y-y)*u);if(d<bd){bd=d;best=p;}});
-  if(best&&bd<28&&u>=(WM_TIER[best.k]||0))wmOpen(best.id);
+  if(best&&bd<28&&u>=(WM_TIER[best.k]||0)){wmOpen(best.id);return;}
+  // otherwise, something drawn by the current lens (route, zone, icon)
+  const li=wmLensHit(target,x,y);
+  if(li)wmOpenLens(li);
   else wmCloseCard();
 }
 
@@ -3307,11 +3345,11 @@ function wmUI(){
     if(!wm.dm){
       if(!(typeof dmUnlocked!=='undefined'&&dmUnlocked)){const pw=prompt('DM password:');if(pw===null)return;if(pw!==DM_PASSWORD){wmHint('Incorrect password',1800);return;}}
       wm.dm=true;document.getElementById('wm-b-dm').classList.add('on');document.getElementById('wm-b-dm').innerHTML='&#128275;';
-      wmHint('DM mode on: you can see everything',2200);if(wm.sel)wmRenderCard();
+      wmHint('DM mode on: you can see everything',2200);wmLensDraw();if(wm.sel)wmRenderCard();
     }
     const p=document.getElementById('wm-p-dm');const was=p.classList.contains('on');wmClosePops();if(!was)p.classList.add('on');
   });
-  document.getElementById('wm-dm-exit').addEventListener('click',()=>{wm.dm=false;wmClosePops();const b=document.getElementById('wm-b-dm');b.classList.remove('on');b.innerHTML='&#128274;';if(wm.sel)wmRenderCard();wmHint('Back to the player view',1500);});
+  document.getElementById('wm-dm-exit').addEventListener('click',()=>{wm.dm=false;wmClosePops();const b=document.getElementById('wm-b-dm');b.classList.remove('on');b.innerHTML='&#128274;';wmLensDraw();if(wm.mode==='measure')wmMeasureDraw();if(wm.sel){if(wm.sel.type==='lens'&&WM_HIDDEN_LENS[wm.sel.l]&&!wmItemOpen(wm.sel.id))wmCloseCard();else wmRenderCard();}wmHint('Back to the player view',1500);});
   document.getElementById('wm-dm-pin').addEventListener('click',()=>{wmClosePops();wmSetMode('pin');});
   document.getElementById('wm-dm-hidepin').addEventListener('click',()=>{wmClosePops();wmPut('pin',null);wm.remote.pin=null;wmRender();wmHint('Party pin hidden',1500);});
   document.querySelectorAll('#wm-p-layers .wm-tog').forEach(t=>t.addEventListener('click',()=>{const k=t.dataset.layer;wm.layers[k]=!wm.layers[k];wmApplyLayers();try{localStorage.setItem('wp_wm_layers',JSON.stringify(wm.layers));}catch(e){}}));
@@ -3331,7 +3369,6 @@ function wmUI(){
 function wmApplyLayers(){
   const w=document.getElementById('wm-wrap');
   w.classList.toggle('no-labels',!wm.layers.labels);
-  w.classList.toggle('show-borders',wm.layers.borders);
   w.classList.toggle('show-marks',wm.layers.marks);
   w.classList.toggle('show-roads',wm.layers.roads);
   document.querySelectorAll('#wm-p-layers .wm-tog').forEach(t=>t.classList.toggle('on',!!wm.layers[t.dataset.layer]));
@@ -3354,34 +3391,42 @@ function wmSetMode(m){
 //  foot  - main roads, tracks, and cross-country shortcuts
 //  horse - main roads and tracks; only short off-road links (no open country)
 //  cart  - main roads only
-const WM_MODES={foot:{n:'On foot',mpd:24,minor:true,hop:28,offroad:true},horse:{n:'On horseback',mpd:36,minor:true,hop:9,offroad:false},cart:{n:'Cart or wagon',mpd:18,minor:false,hop:9,offroad:false}};
+// Transport rules: which kinds of road each mode may use.
+//  foot  - main roads, tracks, and cross-country shortcuts
+//  horse - main roads and tracks; only short off-road links (no open country)
+//  cart  - main roads only (and closed where snow blocks them)
+//  safe  - on foot, but steering clear of known danger zones
+const WM_MODES={foot:{n:'On foot',s:'Foot',i:'&#128694;',mpd:24,minor:true,hop:28,offroad:true},horse:{n:'On horseback',s:'Horse',i:'&#128014;',mpd:36,minor:true,hop:9,offroad:false},cart:{n:'Cart or wagon',s:'Cart',i:'&#128763;',mpd:18,minor:false,hop:9,offroad:false},safe:{n:'Safest (on foot)',s:'Safest',i:'&#128737;',mpd:24,minor:true,hop:28,offroad:true,safe:true}};
 const WM_MAX_STOPS=5;
 let WM_G=null;const WM_GM={};
-function wmGraph(mode){
-  if(WM_GM[mode])return WM_GM[mode];
-  const R=WM_MODES[mode],P=[],K=[],adj=[];
-  const link=(a,b,w,d)=>{(adj[a]=adj[a]||[]).push([b,w,d]);(adj[b]=adj[b]||[]).push([a,w,d]);};
-  const kinds=R.minor?[['M',1,1],['m',1.1,0]]:[['M',1,1]];
+function WM_CLEAR_GRAPHS(){Object.keys(WM_GM).forEach(k=>{if(!k.endsWith('|base'))delete WM_GM[k];});}
+function wmGraph(mode,opts){
+  opts=opts||{};
+  const C=wmClim(),dk=WL.danger.filter(d=>wm.dm||wmItemOpen(d.id)).map(d=>d.id).join(',');
+  const key=mode+(opts.base?'|base':'|'+C.season+'|'+C.weather+(WM_MODES[mode].safe?'|'+dk:''));
+  if(WM_GM[key])return WM_GM[key];
+  const R=WM_MODES[mode],P=[],adj=[],blocked=[];
+  const link=(a,b,w,d)=>{if(blocked[a]||blocked[b])return;(adj[a]=adj[a]||[]).push([b,w,d]);(adj[b]=adj[b]||[]).push([a,w,d]);};
+  const pen=(x,y)=>R.safe&&!opts.base?1+2*wmDangerAt(x,y):1;
+  const kinds=R.minor?[['M',1],['m',1.1]]:[['M',1]];
   // densify to <=3 units so junctions in the middle of a segment still connect
   const dz=l=>{const o=[l[0]];for(let i=1;i<l.length;i++){const a=l[i-1],b=l[i],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3));for(let k=1;k<=n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n]);}return o;};
-  kinds.forEach(([k,f,maj])=>WM_NET[k].forEach(line=>{let prev=-1;dz(line).forEach(([x,y])=>{P.push([x,y]);K.push(maj);const i=P.length-1;if(prev>=0){const d=Math.hypot(x-P[prev][0],y-P[prev][1]);link(prev,i,d*f,d);}prev=i;});}));
+  kinds.forEach(([k,f])=>WM_NET[k].forEach(line=>{let prev=-1;dz(line).forEach(([x,y])=>{P.push([x,y]);const i=P.length-1;blocked[i]=mode==='cart'&&!opts.base&&wmCartClosed(x,y);if(prev>=0){const d=Math.hypot(x-P[prev][0],y-P[prev][1]);link(prev,i,d*f*pen((x+P[prev][0])/2,(y+P[prev][1])/2),d);}prev=i;});}));
   const cs=20,grid=new Map();
   P.forEach(([x,y],i)=>{const k=((x/cs)|0)+','+((y/cs)|0);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(i);});
-  const near=(x,y,r)=>{const out=[],gx=(x/cs)|0,gy=(y/cs)|0,Rr=Math.ceil(r/cs);for(let i=-Rr;i<=Rr;i++)for(let j=-Rr;j<=Rr;j++){const a=grid.get((gx+i)+','+(gy+j));if(a)a.forEach(n=>{const d=Math.hypot(P[n][0]-x,P[n][1]-y);if(d<=r)out.push([n,d]);});}return out;};
+  const near=(x,y,r)=>{const out=[],gx=(x/cs)|0,gy=(y/cs)|0,Rr=Math.ceil(r/cs);for(let i=-Rr;i<=Rr;i++)for(let j=-Rr;j<=Rr;j++){const a=grid.get((gx+i)+','+(gy+j));if(a)a.forEach(n=>{if(blocked[n])return;const d=Math.hypot(P[n][0]-x,P[n][1]-y);if(d<=r)out.push([n,d]);});}return out;};
   // hops join junctions (short) and, on foot, let you cut across country (cost x3)
-  P.forEach(([x,y],i)=>{near(x,y,R.hop).forEach(([n,d])=>{if(n<=i)return;link(i,n,d<=5?d:d*3,d);});});
-  return WM_GM[mode]={P,adj,near};
+  P.forEach(([x,y],i)=>{near(x,y,R.hop).forEach(([n,d])=>{if(n<=i)return;link(i,n,(d<=5?d:d*3)*pen((x+P[n][0])/2,(y+P[n][1])/2),d);});});
+  return WM_GM[key]={P,adj,near,pen};
 }
-function wmRoute(a,b,mode){
+function wmRoute(a,b,mode,opts){
   mode=mode||'foot';
-  const R=WM_MODES[mode],G=wmGraph(mode),P=G.P,N=P.length,S=N,T=N+1;
+  const R=WM_MODES[mode],G=wmGraph(mode,opts),P=G.P,N=P.length,S=N,T=N+1;
   const direct=Math.hypot(b[0]-a[0],b[1]-a[1]);
   if(direct<4)return {pts:[a,b],len:direct,ok:true};
-  // how far you may walk/ride/drive off-road to reach the network
   // reach the road network from a stop (e.g. a town gate); off-road distance costs triple so the nearest sensible road wins
   let reach=R.offroad?45:100;
   let startN=G.near(a[0],a[1],reach),endN=G.near(b[0],b[1],reach);
-  // places off the network (e.g. coastal hamlets): allow a longer first/last leg to the nearest usable road
   if(!startN.length)startN=G.near(a[0],a[1],140).sort((x,y)=>x[1]-y[1]).slice(0,4);
   if(!endN.length)endN=G.near(b[0],b[1],140).sort((x,y)=>x[1]-y[1]).slice(0,4);
   if(!startN.length||!endN.length)return {pts:[a,b],len:direct,ok:R.offroad};
@@ -3389,7 +3434,7 @@ function wmRoute(a,b,mode){
   const endMap=new Map(endN.map(([n,d])=>[n,d]));
   const h=[];const push=(n,d)=>{h.push([d,n]);let i=h.length-1;while(i>0){const p=(i-1)>>1;if(h[p][0]<=h[i][0])break;[h[p],h[i]]=[h[i],h[p]];i=p;}};
   const pop=()=>{const top=h[0],last=h.pop();if(h.length){h[0]=last;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<h.length&&h[l][0]<h[m][0])m=l;if(r<h.length&&h[r][0]<h[m][0])m=r;if(m===i)break;[h[m],h[i]]=[h[i],h[m]];i=m;}}return top;};
-  if(R.offroad){dist[T]=direct*3;prev[T]=S;}
+  if(R.offroad){dist[T]=direct*3*(R.safe&&!(opts&&opts.base)?1+2*Math.max(wmDangerAt(a[0],a[1]),wmDangerAt(b[0],b[1]),wmDangerAt((a[0]+b[0])/2,(a[1]+b[1])/2)):1);prev[T]=S;}
   startN.forEach(([n,d])=>{const w=d*3;if(w<dist[n]){dist[n]=w;prev[n]=S;push(n,w);}});
   while(h.length){
     const [d,u]=pop();if(done[u])continue;done[u]=1;
@@ -3404,13 +3449,26 @@ function wmRoute(a,b,mode){
   const pts=[a,...ids.map(i=>P[i]),b];let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
   return {pts,len,ok:true};
 }
+// time (days) for a path, slowed by the climate zone of each stretch; plus encounter risk
+function wmLegStats(pts,mode){
+  const C=wmClim(),M=WM_MODES[mode],sp=mode==='safe'?'foot':mode;let days=0,closed=false;const dz=new Map();
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!len)continue;
+    const n=Math.max(1,Math.ceil(len/6));for(let k=0;k<n;k++){const t=(k+.5)/n,x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t,seg=len/n;
+      const e=wmClimEffect(wmClimZone(x,y),C.season,C.weather);if(mode==='cart'&&e.closed)closed=true;
+      days+=seg*WM_KM_PER_UNIT/WM_KM_PER_MI/(M.mpd*Math.max(.2,e[sp]));
+      wmKnownDangers().forEach(d=>{if(wmZoneHas(d.z,x,y))dz.set(d.id,d);});}}
+  const ds=[...dz.values()];const risk=Math.min(90,5+(ds.length?Math.max(...ds.map(d=>WM_SEV_ODDS[d.sev])):0)+(C.weather==='fog'?10:0));
+  return{days,dangers:ds,risk,closed};
+}
 function wmJourney(mode,follow){
-  let route=[],units=0,ok=true,legs=[];
+  let route=[],units=0,ok=true,legs=[],days=0,risk=0;const dz=new Map();
   for(let i=1;i<wm.meas.length;i++){
     const r=follow?wmRoute(wm.meas[i-1],wm.meas[i],mode):{pts:[wm.meas[i-1],wm.meas[i]],len:Math.hypot(wm.meas[i][0]-wm.meas[i-1][0],wm.meas[i][1]-wm.meas[i-1][1]),ok:true};
-    if(!r.ok)ok=false;units+=r.len;legs.push({len:r.len,ok:r.ok});route=route.concat(i>1?r.pts.slice(1):r.pts);
+    const st=wmLegStats(r.pts,mode);st.dangers.forEach(d=>dz.set(d.id,d));
+    if(!r.ok)ok=false;units+=r.len;days+=st.days;risk=Math.max(risk,st.risk);
+    legs.push({len:r.len,ok:r.ok,days:st.days,risk:st.risk,dangers:st.dangers});route=route.concat(i>1?r.pts.slice(1):r.pts);
   }
-  return {route,units,ok,legs};
+  return {route,units,ok,legs,days,risk,dangers:[...dz.values()]};
 }
 function wmMeasureDraw(){
   const g=document.getElementById('wm-mline');
@@ -3420,28 +3478,30 @@ function wmMeasureDraw(){
   const d=J.route.length>1?'M'+J.route.map(p=>(+p[0]).toFixed(1)+','+(+p[1]).toFixed(1)).join(' L'):'';
   const ds=follow&&wm.meas.length>1?'M'+wm.meas.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L'):'';
   g.innerHTML=(ds?`<path class="wm-measure-straight" d="${ds}"/>`:'')+(d?`<path class="wm-measure-bg" d="${d}"/><path class="wm-measure${J.ok?'':' bad'}" d="${d}"/>`:'');
-  const ov=document.getElementById('wm-ov');ov.querySelectorAll('.wm-mdot').forEach(e=>e.remove());
   // one marker per stop, numbered in order; stops on (nearly) the same spot share one marker, e.g. "1·4"
+  const ov=document.getElementById('wm-ov');ov.querySelectorAll('.wm-mdot').forEach(e=>e.remove());
   wm.mgroups=[];
-  wm.meas.forEach((p,i)=>{const g=wm.mgroups.find(g=>Math.hypot(g.p[0]-p[0],g.p[1]-p[1])<6);if(g)g.n.push(i+1);else wm.mgroups.push({p,n:[i+1]});});
-  wm.mgroups.forEach(g=>{const e=document.createElement('div');e.className='wm-mdot'+(g.n.length>1?' multi':'');e.textContent=g.n.join('·');ov.appendChild(e);});
+  wm.meas.forEach((p,i)=>{const gg=wm.mgroups.find(gg=>Math.hypot(gg.p[0]-p[0],gg.p[1]-p[1])<6);if(gg)gg.n.push(i+1);else wm.mgroups.push({p,n:[i+1]});});
+  wm.mgroups.forEach(gg=>{const e=document.createElement('div');e.className='wm-mdot'+(gg.n.length>1?' multi':'');e.textContent=gg.n.join('·');ov.appendChild(e);});
   const km=J.units*WM_KM_PER_UNIT,mi=km/WM_KM_PER_MI;
   const n=wm.meas.length;
   document.getElementById('wm-m-km').textContent=n<2?(n?'Tap stop 2':'Tap the map to set stop 1'):`${Math.round(km).toLocaleString()} km · ${Math.round(mi).toLocaleString()} mi`;
   const fmt=d=>{if(d<1){const h=Math.max(1,Math.round(d*24));return h+(h===1?' hour':' hours');}const r=Math.round(d*10)/10;return r+(r===1?' day':' days');};
   document.querySelectorAll('#wm-m-modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
-  let rows='';
-  if(n<2)rows='<div class="row" style="color:#7a5a2c">Up to '+WM_MAX_STOPS+' stops. '+(follow?'Pick how you travel above.':'Straight-line distance.')+'</div>';
+  const C=wmClim();
+  let rows=`<div class="row wm-m-clim"><span>${WL.seasons[C.season]} · ${WL.weather[C.weather]}</span><span><a href="#" id="wm-m-climlink">effects &rsaquo;</a></span></div>`;
+  if(n<2)rows+='<div class="row" style="color:#7a5a2c">Up to '+WM_MAX_STOPS+' stops. '+(follow?'Pick how you travel above.':'Straight-line distance.')+'</div>';
   else{
-    rows=Object.entries(WM_MODES).map(([k,M])=>{
-      const j=k===mode?J:wmJourney(k,follow);const kmi=j.units*WM_KM_PER_UNIT/WM_KM_PER_MI;
-      return `<div class="row${k===mode?' sel':''}"><span>${M.n}</span><span>${j.ok?fmt(kmi/M.mpd)+(follow?' · '+Math.round(j.units*WM_KM_PER_UNIT)+' km':''):'No road route'}</span></div>`;
+    rows+=Object.entries(WM_MODES).map(([k,M])=>{
+      const j=k===mode?J:wmJourney(k,follow);
+      return `<div class="row${k===mode?' sel':''}"><span>${M.n}</span><span>${j.ok?fmt(j.days)+(follow?' · '+Math.round(j.units*WM_KM_PER_UNIT)+' km':''):'No road route'}</span></div>`;
     }).join('');
-    rows+='<div class="wm-legs">'+J.legs.map((l,i)=>`<div class="row"><span>Stop ${i+1} &rarr; ${i+2}</span><span>${l.ok?Math.round(l.len*WM_KM_PER_UNIT)+' km · '+fmt(l.len*WM_KM_PER_UNIT/WM_KM_PER_MI/WM_MODES[mode].mpd):'no road route'}</span></div>`).join('')+'</div>';
-    if(!J.ok)rows+='<div class="row" style="color:#a02020">'+WM_MODES[mode].n+' can\'t reach one of these stops by road; shown as a straight dashed line.</div>';
+    rows+='<div class="wm-note" style="margin:6px 0 2px">Each stop, with the chance of an encounter per day (&#9876;)</div><div class="wm-legs">'+J.legs.map((l,i)=>`<div class="row"><span>Stop ${i+1} &rarr; ${i+2}</span><span>${l.ok?Math.round(l.len*WM_KM_PER_UNIT)+' km · '+fmt(l.days):'no road route'} <b title="Encounter chance per day" style="color:${l.risk>=35?'#a02020':l.risk>=20?'#b06010':'#3a6a2a'}">&#9876;${l.risk}%</b></span></div>`+(l.dangers.length?`<div class="row wm-risk"><span style="color:#a02020">&nbsp;&nbsp;&#9888; ${l.dangers.map(x=>esc(x.n)).join(', ')}</span></div>`:'')).join('')+'</div>';
+    if(!J.ok)rows+='<div class="row" style="color:#a02020">'+WM_MODES[mode].n+(mode==='cart'&&wmJourney('cart',true).legs.some(l=>!l.ok)&&(C.season==='winter'||C.weather==='snow')?' can\'t get through: snow has closed the roads. Shown as a straight dashed line.':' can\'t reach one of these stops by road; shown as a straight dashed line.')+'</div>';
     if(n>=WM_MAX_STOPS)rows+='<div class="row" style="color:#7a5a2c">Stop limit reached ('+WM_MAX_STOPS+').</div>';
   }
   document.getElementById('wm-m-rows').innerHTML=rows;
+  const cl=document.getElementById('wm-m-climlink');if(cl)cl.addEventListener('click',e=>{e.preventDefault();const was=wm.lens;wm.lens='climate';wmOpenLensInfo();wm.lens=was;});
   wmRender();
 }
 
@@ -3457,6 +3517,8 @@ function wmSearch(q){
   });
   WM.marks.forEach((m,i)=>{if(m.n.toLowerCase().includes(q)||m.t.toLowerCase().includes(q))hits.push({s:1,t:m.n,sub:'Landmark · '+m.t,go:()=>wmOpenMark(i)});});
   Object.entries(WM_ROADS).forEach(([n,r])=>{if(n.toLowerCase().includes(q))hits.push({s:2,t:n,sub:'Road',go:()=>wmFlyTo(r.l[0],r.l[1],1.2)});});
+  const LL={trade:[...WL.trade,...WL.sea],smuggle:WL.smuggle,danger:WL.danger,climate:WL.climate,resources:WL.resources,wars:WL.wars,religion:WL.faiths,factions:WL.factions,lang:WL.lang,rumours:WL.rumours};
+  Object.entries(LL).forEach(([l,arr])=>arr.forEach(it=>{if(WM_HIDDEN_LENS[l]&&!wm.dm&&!wmItemOpen(it.id))return;if(it.n.toLowerCase().includes(q))hits.push({s:2,t:it.n,sub:(WM_LENSES.find(x=>x[0]===l)||['',''])[1],go:()=>{if(wm.lens!==l)wmSetLens(l);wmOpenLens(it.id);}});}));
   hits.sort((a,b)=>a.s-b.s);
   res.innerHTML=hits.length?hits.slice(0,40).map((h,i)=>`<div class="wm-ri" data-i="${i}"><b>${esc(h.t)}</b><span>${esc(h.sub)}</span></div>`).join(''):'<div class="wm-ri"><span>Nothing found (some places\' shops stay hidden until discovered)</span></div>';
   res.classList.add('on');
@@ -3480,6 +3542,7 @@ function wmCloseCard(){document.getElementById('wm-card').classList.remove('on')
 function wmRenderCard(){
   const s=wm.sel;if(!s)return;
   const T=document.getElementById('wm-ct'),S=document.getElementById('wm-cs'),tabs=document.getElementById('wm-tabs'),B=document.getElementById('wm-cb');
+  if(s.type==='lens'||s.type==='lensinfo')return wmLensCard(T,S,tabs,B);
   if(s.type==='mark'){
     const m=s.m,key='lm'+s.i;T.textContent=m.n;S.textContent='Landmark · '+m.t;
     if(wm.tab!=='ov'&&wm.tab!=='rum')wm.tab='ov';
@@ -3506,6 +3569,7 @@ function wmRenderCard(){
     h+=`<dl class="wm-facts"><dt>Population</dt><dd>${esc(p.pop)}</dd><dt>Ruled by</dt><dd>${esc(p.ruler)}</dd><dt>Culture</dt><dd>${esc(p.cul)}</dd><dt>Wealth</dt><dd>${esc(p.wealth)}</dd><dt>Allegiance</dt><dd>${esc(WM_FACTION[p.f])}</dd></dl><p>${esc(p.d)}</p>`;
     if(wm.dm)h+=`<div class="wm-dmbar"><span>Reveal every section</span><button data-all="1">Reveal all</button></div>`;
   }
+  else if(k==='npc'&&!p.npc.length)h+=`<div class="wm-lock"><div class="ic">&#127807;</div>Nobody lives here now.</div>`;
   else if(k==='npc')h+=p.npc.map(n=>`<div class="wm-npc"><b>${esc(n[0])}</b><em>${esc(n[1])}</em><div>${esc(n[2])}</div></div>`).join('');
   else if(k==='rum')h+=p.rum.map(r=>`<div class="wm-rum">${esc(r)}</div>`).join('');
   else if(k==='shops'){
@@ -3541,7 +3605,12 @@ function wmDrawShops(p,q){
 
 // ---------- live sync (Firebase REST streaming: no plugins needed) ----------
 function wmSyncStatus(live,txt){const s=document.getElementById('wm-sync');s.classList.toggle('live',live);s.querySelector('span').textContent=txt;}
-function wmApplyRemote(){try{localStorage.setItem('wp_worldmap',JSON.stringify(wm.remote));}catch(e){}if(!wm.remote.unlocks)wm.remote.unlocks={};wmRender();if(wm.sel&&!(document.activeElement&&document.activeElement.id==='wm-cq'))wmRenderCard();}
+function wmApplyRemote(){try{localStorage.setItem('wp_worldmap',JSON.stringify(wm.remote));}catch(e){}if(!wm.remote.unlocks)wm.remote.unlocks={};
+  // climate or reveals changed: rebuild routes and the lens drawing
+  const sig=JSON.stringify(wm.remote.climate||null)+'|'+Object.keys(wm.remote.unlocks).filter(k=>k.startsWith('lens_')&&wm.remote.unlocks[k]&&wm.remote.unlocks[k].v).sort().join(',');
+  if(sig!==wm.lensSig){wm.lensSig=sig;WM_CLEAR_GRAPHS();if(wm.init)wmLensDraw();if(wm.mode==='measure')wmMeasureDraw();
+    if(wm.sel&&wm.sel.type==='lens'&&WM_HIDDEN_LENS[wm.sel.l]&&!wmItemOpen(wm.sel.id)){wmCloseCard();}}
+  wmRender();const ae=document.activeElement&&document.activeElement.id||'';if(wm.sel&&ae!=='wm-cq'&&!ae.startsWith('wm-cs-'))wmRenderCard();}
 function wmSetPath(path,data){
   if(path==='/'||path===''){wm.remote=Object.assign({pin:null,unlocks:{}},data||{});return;}
   const parts=path.split('/').filter(Boolean);let o=wm.remote;
@@ -4156,6 +4225,356 @@ WM.extend('naesholl',[
 ['The Moonwell Baths','Bathhouse','Nimue Ambermere','Warm spring baths under the old spire.','Bath 1s; Private pool 5s'],
 ['The Quiet Forest Wardens','Ranger lodge','Captain Faela Nightbloom','Rangers who patrol the Quiet Forest. Hiring guides and scouts.','Guide 5s/day; Scout work 5s/day']
 ]);
+// ===== WORLD MAP: LENS DATA (trade, smuggling, danger, climate, resources, wars, religion, factions, language, rumours) =====
+// All coordinates are map units (1536 x 1024). Zones: {c:[x,y,r]} circle, {e:[x,y,rx,ry]} ellipse, {p:[[x,y],...]} polygon.
+const WL={};
+WL.trade=[
+ {id:'tr_grain',n:'The Grain Road',from:'fason',to:'mumgram',g:'Grain, flour, wool, ale',t:3,d:'The busiest road in the west. Fason grain and Barmwich wool go east; Mumgram coin and tools come back. Toll at the Highroad bridge.'},
+ {id:'tr_wool',n:'The Wool Way',from:'barmwich',to:'fason',g:'Wool, cloth, sheep',t:2,d:'Short, constant traffic of wool carts. The weavers say Fason sets the price; Fason says the weavers should be grateful.'},
+ {id:'tr_crimson',n:'The Crimson Road',from:'crimsonmine',to:'mumgram',g:'Raw and refined Crimson (under guard)',t:3,d:'Every legal ounce of Crimson travels this road in sealed, guarded convoys to the Crimson Exchange.'},
+ {id:'tr_silver',n:'The Silverway',from:'mumgram_s',to:'naesholl',g:'Dwarven steel, coin, Crimson east; elven wine, silk, glass west',t:3,d:'The great dwarf-to-elf road. Convoys organised by Sigrun Hale at Mumgram South. Attacks have been rising.'},
+ {id:'tr_timber',n:'The Timber Run',from:'timberhallow',to:'mael',g:'Timber, furs, charcoal',t:2,d:'Logging wagons roll north to Mael\'s timber exchange. Slow, heavy, and well guarded since the wolves came closer.'},
+ {id:'tr_south',n:'The Southern Market Road',from:'mael',to:'alderend',g:'Everything: the south\'s main artery',t:3,d:'Links Mael\'s garrison to Alderend\'s markets. Richest road in the south, which is why the Guild loves it.'},
+ {id:'tr_cons',n:'Conservatory Road',from:'alderend',to:'hollowreed',g:'Instruments, books, scholars, diplomats',t:1,d:'Light but valuable traffic: students, ambassadors and the occasional priceless lute.'},
+ {id:'tr_coast',n:'The Coast Road',from:'blackburn',to:'mael',g:'Fish, salt, salvage',t:2,d:'Blackburn\'s fish and Saltmere\'s salt head inland. Blackburn pays no tolls, which Mael resents.'},
+ {id:'tr_salt',n:'The Salt Track',from:'saltmere',to:'fason',g:'Salt, smoked fish, wreck salvage',t:1,d:'Carts of salt and "salvage" up to Fason. The Reeve counts the carts; nobody counts what\'s in them.'},
+ {id:'tr_elven',n:'The Elven Way',from:'naesholl',to:'iflion',g:'Wine, silk, enchanted goods, lake fish',t:2,d:'Linking the two great elven cities. Refugee traffic has clogged it since the orc conquest.'},
+ {id:'tr_southern',n:'The Southern Road',from:'mumgram_s',to:'eslin',g:'Stone, iron, tools south; fruit and herbs north',t:2,d:'Runs past Emberfall and over the river bridges to Elsin. Elsin buys exactly the same order every month.'},
+ {id:'tr_frontier',n:'The Frontier Road (collapsed)',from:'mumgram',to:'wuglat',g:'None: trade halted',t:0,d:'Once a profitable route east. Since the orcs took the city, no honest cart has made the trip. Smugglers still do.'}
+];
+WL.sea=[
+ {id:'sea_west',n:'The West Coast Lane',g:'Fish, salt, salvage, passengers',t:2,p:[[150,282],[112,300],[82,380],[66,480],[66,600],[80,720],[120,850],[230,935],[380,940],[465,905]],d:'Coastal shipping from Saltmere down to Greywatch. Treacherous north of Blackburn because of the reefs.'},
+ {id:'sea_bb',n:'Blackburn Harbour Run',g:'Fish, small cargo',t:1,p:[[205,398],[160,415],[90,440]],d:'Blackburn\'s fishing fleet joins the coast lane here.'},
+ {id:'sea_north',n:'The Northern Passage',g:'Once timber and furs; now almost nothing',t:1,p:[[150,282],[150,200],[230,110],[400,40],[600,30],[820,30],[1000,35],[1150,30]],d:'A cold northern route that ran to Tidewatch. Almost abandoned since the orcs reached the north coast.'},
+ {id:'sea_lake',n:'The Lake Ferries',g:'Passengers, fish, pilgrims to the Isle of Vigil',t:1,p:[[1235,610],[1160,640],[1090,682],[1030,650],[995,615]],d:'Fennwick ferries cross the great lake between the Iflion Triad and Nilfnaes.'}
+];
+WL.smuggle=[
+ {id:'sm_coffin',n:'The Red Coffin Run',w:[[677,428],[620,470],[595,512],[540,590],[485,665]],g:'Raw Crimson, hidden in coffins',d:'Unlicensed Crimson leaves the mine in coffins "for burial", crosses the river channels past the dead temple, and ends up with the Guild in Alderend.'},
+ {id:'sm_ash',n:'The Ash Trail',p:[[1349,242],[1420,300],[1445,420],[1430,520],[1359,585]],g:'Weapons and food to the orcs; loot back',d:'A badlands trail used by smugglers who trade with the occupied towns. East Iflion\'s wardens suspect someone inside the walls is helping.'},
+ {id:'sm_wreck',n:'Wrecker\'s Way',w:[[178,170],[150,282],[220,392]],g:'Salvage, stolen cargo',d:'Cargo from deliberately wrecked ships moves from the Teeth through Saltmere to Blackburn\'s back alleys.'},
+ {id:'sm_widow',n:'The Widow\'s Road',w:[[472,852],[418,705],[485,665]],g:'Contraband landed at Greywatch cove',d:'The Thieves\' Guild\'s private road from Greywatch\'s cove to Alderend. Hearthcross looks the other way.'},
+ {id:'sm_tunnel',n:'The Old North Tunnels',p:[[607,172],[640,200],[670,230],[702,258]],g:'Untaxed goods past the toll gates',d:'Abandoned tunnels under the mountain let smugglers skip the Mumgram tolls entirely.',dash:1}
+];
+WL.danger=[
+ {id:'dg_thorn',n:'Thornwood Bandits',z:{c:[335,440,55]},sev:2,k:'Bandits',d:'A bandit crew working the forest between Fason and Mael. They target lone travellers and light carts.'},
+ {id:'dg_ossuary',n:'The Restless Mounds',z:{c:[452,640,35]},sev:2,k:'Undead',d:'The King\'s Ossuary. Something has been digging; the dead are not sleeping well.'},
+ {id:'dg_crown',n:'The Fallen Crown',z:{c:[430,172,30]},sev:2,k:'Haunted ruin',d:'Ghosts of the succession war, and the people who come looking for the crown.'},
+ {id:'dg_orc',n:'Orc Raiding Grounds',z:{c:[1250,330,115]},sev:3,k:'War-band raids',d:'Wuglat\'s and Zurgha\'s raiders range widely from the occupied towns.'},
+ {id:'dg_bad',n:'The Deep Badlands',z:{c:[1460,520,150]},sev:3,k:'Desert, beasts, clans',d:'Sandstorms, thirst, desert clans and things that live under the sand.'},
+ {id:'dg_quiet',n:'The Quiet Forest',z:{c:[1010,320,70]},sev:2,k:'Wolves, fey',d:'People who leave the path tend not to come back. The elves won\'t say why.'},
+ {id:'dg_ascent',n:'Asgard\'s Ascent Passes',z:{c:[470,775,55]},sev:2,k:'Wyverns, rockfalls',d:'Wyverns nest in the high crags; the passes are narrow and the drops are long.'},
+ {id:'dg_marsh',n:'The Drowned Channels',z:{c:[850,600,60]},sev:1,k:'Stirges, quicksand',d:'A maze of river channels. Easy to get lost, easier to get bitten.'},
+ {id:'dg_wreck',n:'Wrecker\'s Coast',z:{c:[170,175,40]},sev:1,k:'Wreckers, smugglers',d:'People who set false lights don\'t like witnesses.'},
+ {id:'dg_wolves',n:'The Wolf Woods',z:{c:[230,820,70]},sev:1,k:'Wolves',d:'Wolf packs have moved closer to Timberhallow this year.'},
+ {id:'dg_ember',n:'Emberfall Caves',z:{c:[822,530,25]},sev:2,k:'Fire beetles, salamanders',d:'The caves behind the falls are warm, and full of things that like it that way.'},
+ {id:'dg_gate',n:'The Shattered Gate',z:{c:[1452,712,45]},sev:3,k:'Desert clans, scavengers',d:'A dead orc in elven armour was found here. Whatever killed him is still around.'},
+ {id:'dg_shafts',n:'The Deep Shafts',z:{c:[690,440,25]},sev:2,k:'Crimson-corrupted beasts',d:'Miners in the deepest shafts report animals that are wrong in ways they can\'t describe.'},
+ {id:'dg_temple',n:'The Temple Wilds',z:{c:[595,512,30]},sev:1,k:'Wild beasts',d:'Only the wild lives at the Temple of the Void now, and it is territorial.'}
+];
+WL.climate=[
+ {id:'cl_high',n:'Mumgram Highlands',z:{e:[702,268,195,112]},k:'Cold, high',d:'Thin air and hard winters. Heavy snow closes the high roads to carts in winter.'},
+ {id:'cl_bad',n:'The Badlands',z:{p:[[1180,40],[1536,0],[1536,1024],[700,1024],[650,950],[1000,905],[1250,790],[1420,610],[1445,360],[1300,330],[1185,260]]},k:'Arid',d:'Scorching days, freezing nights, sandstorms. Summer heat can kill the unprepared.'},
+ {id:'cl_north',n:'The Northern Coast',z:{p:[[230,90],[1150,55],[1150,185],[900,190],[520,180],[330,205],[220,185]]},k:'Cool, windy',d:'Wind off the northern sea, gales in autumn, bitter winters.'},
+ {id:'cl_west',n:'The Western Coast',z:{p:[[90,240],[270,225],[340,350],[310,560],[230,700],[110,700],[60,500]]},k:'Wet, mild',d:'Rain most weeks of the year. Mild winters, muddy roads.'},
+ {id:'cl_south',n:'The Southern Forests',z:{p:[[140,700],[300,640],[450,700],[570,790],[610,920],[140,920]]},k:'Cold winters',d:'Deep forest with long cold winters. Snow drifts block the forest tracks.'},
+ {id:'cl_elf',n:'The Elven Lowlands',z:{p:[[900,370],[1200,330],[1400,450],[1380,700],[1200,800],[950,860],[870,700],[890,520]]},k:'Mild, humid',d:'Gentle seasons, fog on the lake, spring rains.'},
+ {id:'cl_river',n:'The Central Riverlands',z:{p:[[380,300],[560,380],[720,480],[880,520],[900,700],[760,770],[600,730],[440,570],[370,420]]},k:'Temperate, flood-prone',d:'Fertile but low. Spring melt and heavy rain flood the fords.'}
+];
+WL.seasons={spring:'Spring',summer:'Summer',autumn:'Autumn',winter:'Winter'};
+WL.weather={clear:'Clear',rain:'Rain',storm:'Storm',snow:'Snow',fog:'Fog',heat:'Heatwave'};
+WL.weatherInfo={
+ clear:'No effect.',
+ rain:'Tracks turn to mud: carts at 70% speed, riders and walkers at 85%. In the Riverlands, fords flood and carts drop to 60%.',
+ storm:'Everyone travels at 60% speed; sea lanes and the lake ferries stop running. Riders in the Highlands drop to 50%.',
+ snow:'Carts cannot pass the Highlands, Northern Coast or Southern Forests; walkers and riders there move at half speed. Elsewhere carts 60%, others ~70%.',
+ fog:'Everyone at 80% speed, and the chance of a surprise encounter rises by 10%.',
+ heat:'In the Badlands everyone moves at half speed and needs double water; elsewhere walkers and riders at 90%.'
+};
+WL.seasonInfo={
+ spring:'Riverlands fords run high: walkers and riders 85%, carts 70%. Elven Lowlands slightly slowed by spring rain.',
+ summer:'Badlands heat: 60% speed there (carts 70%) and water is essential. Elsewhere, the best travelling season.',
+ autumn:'Gales on the west and north coasts: 90% speed, carts 80% on the Western Coast.',
+ winter:'Highlands snow: carts cannot pass, walkers 60%, riders 50%. Southern Forests: walkers 80%, riders 75%, carts 60%. Northern Coast 85%. Everywhere else ~90%.'
+};
+WL.resources=[
+ {id:'rs_crimson',n:'Crimson Seams',k:'crimson',x:677,y:428,d:'The richest Crimson deposits known, worked by Clan Stoneblood.'},
+ {id:'rs_crimson2',n:'Emberfall Red Vein',k:'crimson',x:810,y:505,d:'A thin Crimson vein in the rock near the falls. Unclaimed, for now.'},
+ {id:'rs_iron',n:'Mumgram Iron & Silver',k:'mine',x:700,y:225,d:'The deep mines that made the Hold rich.'},
+ {id:'rs_gems',n:'Northgate Gem Mines',k:'mine',x:640,y:160,d:'Gem-bearing seams under Mumgram North.'},
+ {id:'rs_quarry',n:'Stone Jaws Quarry',k:'stone',x:410,y:525,d:'Grey building stone for half the castles in the west.'},
+ {id:'rs_timber',n:'Timberhallow Woods',k:'timber',x:280,y:805,d:'Managed logging under the Woodwarden\'s rules.'},
+ {id:'rs_timber2',n:'Thornwood',k:'timber',x:330,y:430,d:'Good oak, bad bandits.'},
+ {id:'rs_quiet',n:'The Quiet Forest',k:'timber',x:1010,y:320,d:'Ancient timber the elves forbid anyone to fell.'},
+ {id:'rs_farm1',n:'Fason Plains',k:'farm',x:330,y:245,d:'The breadbasket of the west.'},
+ {id:'rs_sheep',n:'Barmwich Pastures',k:'farm',x:405,y:205,d:'Sheep, sheep and more sheep.'},
+ {id:'rs_terrace',n:'Mumgram Terraces',k:'farm',x:640,y:380,d:'Terraced barley and mushroom caves feeding the Hold.'},
+ {id:'rs_orchard',n:'Elven Orchards',k:'farm',x:1150,y:470,d:'Vineyards and orchards behind the Silverway.'},
+ {id:'rs_elsin',n:'Elsin Gardens',k:'farm',x:930,y:780,d:'Fruit and herbs that never seem to have a bad year.'},
+ {id:'rs_alder',n:'Alderend Fields',k:'farm',x:540,y:630,d:'Market gardens feeding Alderend and Mael.'},
+ {id:'rs_fish1',n:'Saltmere Fisheries',k:'fish',x:125,y:285,d:'Cod, crab and the occasional wreck.'},
+ {id:'rs_fish2',n:'Blackburn Fishing Grounds',k:'fish',x:170,y:410,d:'Blackburn\'s whole economy, more or less.'},
+ {id:'rs_fish3',n:'The Great Lake',k:'fish',x:1100,y:640,d:'Lake fish and pearls, controlled by Fennwick.'},
+ {id:'rs_fish4',n:'Greywatch Cove',k:'fish',x:470,y:885,d:'Fish by day, other cargo by night.'},
+ {id:'rs_salt',n:'Saltmere Salt Pans',k:'salt',x:160,y:300,d:'Salt for the whole west coast.'},
+ {id:'rs_herbs1',n:'Weeping Stones Lichen',k:'herbs',x:1122,y:420,d:'Silver lichen grows thick on the old stones.'},
+ {id:'rs_herbs2',n:'Ossuary Mandrake',k:'herbs',x:470,y:650,d:'Mandrake grows well where the dead are buried. Illegal to sell in most towns.'},
+ {id:'rs_sun',n:'Sunstone Beds',k:'stone',x:1420,y:640,d:'Sunstone for alchemists, dug out of the badlands rock.'},
+ {id:'rs_frost',n:'Highland Frost Flowers',k:'herbs',x:770,y:180,d:'Frost flowers bloom on the cold northern slopes.'}
+];
+WL.resIcon={crimson:'🔺',mine:'⛏️',stone:'🪨',timber:'🌲',farm:'🌾',fish:'🐟',salt:'🧂',herbs:'🌿'};
+WL.resName={crimson:'Crimson',mine:'Mine',stone:'Stone',timber:'Timber',farm:'Farmland',fish:'Fishing',salt:'Salt',herbs:'Herbs & reagents'};
+WL.wars=[
+ {id:'wr_crown',n:'The War of the Fallen Crown',when:'~400 years ago',side:'Rival heirs to the western throne',p:[[300,120],[430,172],[460,300],[450,480]],b:[[430,172,'Siege of the Crown'],[455,300,'Battle of the Highroad Ford']],d:'A succession war that tore the western kingdom in two. The old royal fortress was destroyed and the crown was never found.'},
+ {id:'wr_ossuary',n:'The Forgotten War',when:'~600 years ago',side:'Unknown (records lost)',p:[[360,590],[452,640],[560,700]],b:[[452,640,'The Ossuary Field']],d:'Nobody remembers who fought or why. Thousands are buried in the mounds east of Mael.'},
+ {id:'wr_silver',n:'The Silverway Feud',when:'~250 years ago',side:'Mumgram Hold vs the Elven Realm',p:[[880,190],[905,440],[870,700]],b:[[900,440,'Battle of the Silver Bridge']],d:'A border war over the river crossings. Ended in a treaty that created the Silverway tolls both sides still argue about.'},
+ {id:'wr_desert',n:'The Desert Wars',when:'~150 years ago',side:'Elven Realm vs the desert clans',p:[[1430,90],[1445,400],[1420,700],[1250,830]],b:[[1452,712,'Fall of the Shattered Gate'],[1489,72,'Burning of the Ashen Bastion']],d:'The last attempt to hold a permanent frontier against the badlands. Both forts were lost.'},
+ {id:'wr_conquest',n:'The Orc Conquest',when:'This year',side:'Wuglat\'s War-Band vs the eastern towns',p:[[1160,60],[1185,290],[1400,320]],b:[[1274,168,'Fall of the city (one night)'],[1349,242,'Taking of the village']],now:1,d:'The orcs came out of the badlands and took two towns in a matter of days. The front is still moving.'}
+];
+WL.faiths=[
+ {id:'fa_dawn',n:'The Sevenfold Dawn',who:'Most humans of the west',z:{p:[[90,240],[480,90],[560,330],[470,560],[640,700],[600,920],[140,920],[60,500]]},col:'#e8b84a',d:'A human pantheon of seven gods of light, hearth, harvest and endurance. The Chapel of the Dawn in Fason is its heart; Mael\'s Iron Chapel honours its god of endurance.'},
+ {id:'fa_naut',n:'Nauticos, the Deep Father',who:'Sailors, fishers, coastal towns',z:{p:[[60,230],[160,215],[200,440],[150,700],[260,930],[480,940],[480,890],[180,860],[80,700],[40,450]]},col:'#3b8fd0',d:'God of the sea, storms and the drowned. Sailors pray to him before every voyage. Some say a soul\'s passage onward, even to Valhalla, depends on his acceptance.'},
+ {id:'fa_anc',n:'The Ancestor Halls',who:'Dwarves',z:{e:[702,290,190,150]},col:'#c07a30',d:'Dwarves honour their ancestors, whose spirits are believed to dwell in the deep halls. The Vault of Echoes in Mumgram Hold is the holiest place.'},
+ {id:'fa_light',n:'The Quiet Light',who:'Elves of Naesholl',z:{c:[1040,450,150]},col:'#cfe6ff',d:'A contemplative faith of starlight and memory. The Temple of the Quiet Light in Naesholl is its seat.'},
+ {id:'fa_root',n:'The Root-Speakers',who:'Elves of the Iflion Triad',z:{c:[1280,600,140]},col:'#5fbf5a',d:'Druids who believe the land itself speaks. They govern Iflion and tend the sacred groves.'},
+ {id:'fa_drums',n:'The Bone Drums',who:'Wuglat\'s War-Band',z:{c:[1300,200,110]},col:'#c0392b',d:'Orc war-gods worshipped with drums and trophies. Grisha Bonebrand is their shaman.'},
+ {id:'fa_sun',n:'The Children of the Sun',who:'Nobody, any more',z:{c:[595,512,40]},col:'#f0e070',d:'Three elusive gods once followed at the Temple of the Void. Nobody knows what they were, what they looked like, or what they wanted. Their temple has stood abandoned for around 200 years.'}
+];
+WL.holy=[
+ {n:'Chapel of the Dawn',x:275,y:290,f:'fa_dawn'},{n:'The Iron Chapel',x:375,y:612,f:'fa_dawn'},
+ {n:'Blackburn Harbour Shrine',x:212,y:404,f:'fa_naut'},{n:'Saint Orren\'s Light',x:115,y:815,f:'fa_naut'},{n:'The Shell Shrine, Saltmere',x:145,y:292,f:'fa_naut'},
+ {n:'Vault of Echoes',x:702,y:250,f:'fa_anc'},
+ {n:'Temple of the Quiet Light',x:1045,y:470,f:'fa_light'},{n:'The Weeping Stones',x:1122,y:402,f:'fa_light'},
+ {n:'The Root-Speakers\' Grove',x:1274,y:640,f:'fa_root'},{n:'The Isle of Vigil',x:1090,y:682,f:'fa_root'},
+ {n:'The Old Temple (defiled)',x:1280,y:180,f:'fa_drums'},
+ {n:'Temple of the Void',x:595,y:512,f:'fa_sun'}
+];
+WL.factions=[
+ {id:'fc_guild',n:'The Widow\'s Guild',k:'Thieves\' Guild',z:{c:[485,665,140]},col:'#7a4fbf',d:'Alderend\'s Thieves\' Guild, led by "the Widow". Cells in Mael, Greywatch and Hearthcross.'},
+ {id:'fc_luna',n:'The Lunarvein',k:'Scholar-order',z:{c:[702,258,80]},col:'#5a7bd0',d:'Mumgram\'s secretive order of lorekeepers. They have sealed a deep hall nobody else may enter.'},
+ {id:'fc_cons',n:'The Merchants\' Consortium',k:'Merchant guilds',z:{c:[275,278,120]},col:'#d4a017',d:'The western merchant guilds, meeting at the Lantern Hall in Fason.'},
+ {id:'fc_fenn',n:'Fennwick Trading House',k:'Merchant house',z:{c:[1200,640,95]},col:'#2e9c8f',d:'Oriel Fennwick\'s house controls the lake trade and has been quietly buying every boat.'},
+ {id:'fc_stone',n:'Clan Stoneblood',k:'Mining clan',z:{c:[677,428,45]},col:'#b03a2e',d:'Owners of the Crimson mine. Rich, proud and maybe hiding a new vein.'},
+ {id:'fc_root',n:'The Root-Speakers\' Circle',k:'Druidic council',z:{c:[1280,600,115]},col:'#4caf50',d:'The druid council that rules the Iflion Triad.'},
+ {id:'fc_arcan',n:'The Arcanostrum',k:'Magical academy',z:{c:[1045,458,70]},col:'#9b6bd6',d:'Naesholl\'s great school of magic, increasingly political under Magister Thorne.'},
+ {id:'fc_band',n:'Wuglat\'s War-Band',k:'Orc army',z:{c:[1274,168,120]},col:'#c0392b',d:'The orc army that took the north-east.'},
+ {id:'fc_zurgha',n:'Zurgha\'s Raiders',k:'Orc raiders',z:{c:[1349,242,70]},col:'#e0603a',d:'Wuglat\'s fiercest lieutenant and her raiders. They may not stay loyal.'},
+ {id:'fc_wardens',n:'The Border Wardens',k:'Rangers',z:{c:[1359,585,75]},col:'#6b8e23',d:'Elven rangers guarding the badlands edge, now hiring human mercenaries.'},
+ {id:'fc_salv',n:'Tarrow\'s Salvagers',k:'Salvage crew',z:{c:[150,282,50]},col:'#607d8b',d:'Jem Tarrow\'s wreck salvagers. Never ask where the cargo came from.'},
+ {id:'fc_holl',n:'Hollowreed Alumni',k:'Diplomatic network',z:{c:[692,772,60]},col:'#e57fb0',d:'Half the map\'s ambassadors studied at Hollowreed, and they still look after each other.'}
+];
+WL.lang=[
+ {id:'lg_common',n:'Common (Western)',z:{p:[[90,240],[480,90],[560,330],[470,560],[640,700],[600,920],[140,920],[60,500]]},col:'#e8b84a',d:'The trade tongue of the human kingdom, understood almost everywhere.',c:'Handshakes seal deals; spitting in your palm first is a Barmwich thing. Fason looks down on the "country" accents of Mael and Barmwich.'},
+ {id:'lg_salt',n:'Saltcant',z:{p:[[60,230],[160,215],[230,440],[150,700],[260,930],[480,940],[480,890],[180,860],[80,700],[40,450]]},col:'#3b8fd0',d:'A sailors\' cant mixing Common with old sea slang. Blackburn, Saltmere and Greywatch speak it among themselves.',c:'Never whistle on a boat. Outsiders who try to speak Saltcant are laughed at; outsiders who learn it are trusted.'},
+ {id:'lg_dwarf',n:'Old Mumgrish',z:{e:[702,290,190,150]},col:'#c07a30',d:'The dwarven tongue, carved more often than spoken to outsiders.',c:'Names are earned. Interrupting an elder is a serious insult. Contracts are cut in stone, literally.'},
+ {id:'lg_sylv',n:'Sylvaen (High Elven)',z:{c:[1040,450,160]},col:'#cfe6ff',d:'The formal elven language of Naesholl.',c:'Courtesy is layered and slow. Refugees speaking Common in Naesholl\'s streets are a growing source of tension.'},
+ {id:'lg_root',n:'Rootspeech',z:{c:[1280,600,145]},col:'#5fbf5a',d:'The Iflion dialect of Elvish, full of words for weather, water and growing things.',c:'Root-Speakers pause before answering, sometimes for a very long time. Don\'t fill the silence.'},
+ {id:'lg_orc',n:'Gorrak (Orcish)',z:{c:[1300,210,120]},col:'#c0392b',d:'The war-band\'s tongue. The captive townsfolk still speak their own old language in secret.',c:'Strength is shown, not claimed. A gift of food is a serious offer of peace.'},
+ {id:'lg_desert',n:'Desert Clan Tongues',z:{c:[1470,520,150]},col:'#d8a35a',d:'Several clan languages of the badlands. Few outsiders speak any of them.',c:'Water is never refused to a guest, even an enemy.'}
+];
+WL.rumours=[
+ {id:'ru_lights',n:'Lights at sea',x:120,y:370,s:1,d:'Strange lights have been seen out at sea north of Blackburn on calm nights.'},
+ {id:'ru_thorn',n:'The vanished garrison',x:272,y:212,s:2,d:'Thornwatch\'s garrison vanished overnight. Someone has been seen there with a lantern.'},
+ {id:'ru_coffin',n:'Crimson in coffins',x:630,y:465,s:2,d:'Raw Crimson is being smuggled out of the mine in coffins.'},
+ {id:'ru_temple',n:'The Temple\'s silence',x:595,y:512,s:3,d:'The Children of the Sun have been silent for 200 years. Animals near the temple have started behaving strangely, all facing the same way at dawn.'},
+ {id:'ru_flowers',n:'Flowers at the Crown',x:430,y:172,s:1,d:'Fresh flowers appear at the Fallen Crown\'s gate every new moon.'},
+ {id:'ru_orcs',n:'The orcs are building',x:1274,y:168,s:3,d:'Refugees say the orcs aren\'t raiding the north-east, they\'re building something there.'},
+ {id:'ru_shard',n:'The singing shard',x:1045,y:458,s:2,d:'The Arcanostrum is studying a Crimson shard that "sings" when someone weeps near it.'},
+ {id:'ru_elsin',n:'Elsin never changes',x:907,y:805,s:2,d:'Elsin looks exactly as it did fifty years ago, down to the flowers, and nobody has ever moved out.'},
+ {id:'ru_vigil',n:'The lit lamp',x:1090,y:682,s:1,d:'Nobody lives on the Isle of Vigil, but its lamp is always lit.'},
+ {id:'ru_dig',n:'Digging at the Ossuary',x:452,y:640,s:2,d:'Something has been digging at the edge of the burial mounds. Badgers don\'t use shovels.'},
+ {id:'ru_tower',n:'The Drowned Tower',x:120,y:720,s:1,d:'At the lowest tide, you can walk inside the Drowned Tower.'},
+ {id:'ru_sunken',n:'The city under the sand',x:1260,y:800,s:3,d:'The Sunken Road once led to a whole city in the desert. Sandstorms uncover more of it every year.'}
+];
+// The Temple of the Void: abandoned ~200 years ago. Only the wild lives there now.
+(function(){
+ const t=WM.places.find(p=>p.id==='temple_void');if(!t)return;
+ Object.assign(t,{pop:'None',ruler:'Nobody',cul:'Unknown (built for the Children of the Sun)',wealth:'Ruined',
+  d:'A ruined temple among the river channels, built for the Children of the Sun: three elusive gods nobody understands. It has stood abandoned for around 200 years. The roof is gone, the doors are rotted through, and only the wild lives here now.',
+  npc:[],
+  rum:['Animals near the temple have started facing the same way at dawn.','Smugglers use the ruins as a waypoint on the Red Coffin Run.','Nobody knows what the Children of the Sun looked like. Every carving of them has had its face chiselled off.'],
+  shops:[
+   ['The Sunless Hall','Ruined hall','Nobody','The great prayer hall, open to the sky. Three empty plinths stand at the far end.','—'],
+   ['The Overgrown Cloister','Ruined garden','Nobody','A cloister swallowed by brambles and wild roses. Something large sleeps here.','—'],
+   ['The Chiselled Gallery','Ruined gallery','Nobody','Carvings of three figures, every face deliberately destroyed.','—'],
+   ['The Collapsed Bell Tower','Ruin','Nobody','Its bell lies cracked in the rubble. Birds nest in it.','—'],
+   ['The Dry Font','Ruin','Nobody','A stone font, bone dry, carved with a sun with three rays.','—']
+  ]});
+})();
+
+// ===== WORLD MAP: LENSES =====
+const WM_LENSES=[
+ ['none','No overlay'],['politics','Politics'],['trade','Trade'],['smuggle','Smuggling'],['danger','Dangers'],['climate','Climate & seasons'],
+ ['resources','Resources'],['wars','Old wars'],['religion','Religion'],['factions','Factions & guilds'],['lang','Language & culture'],['rumours','Rumours']];
+const WM_LENS_INFO={
+ none:'Just the map.',politics:'Who rules where. Tap a town for its card.',
+ trade:'Land routes follow the main roads; thicker lines carry more traffic. Blue dashed lines are sea and lake lanes.',
+ smuggle:'Illicit routes. Each one stays hidden until the DM reveals it.',
+ danger:'Known danger zones. They appear as your party learns of them, and the route planner warns when a journey crosses one.',
+ climate:'Climate zones and the current season and weather. These change travel times in the route planner.',
+ resources:'Where the map\'s wealth comes from.',wars:'Old battlefields and frontlines. Red is the war happening now.',
+ religion:'Which faiths hold sway where, and their holy sites.',factions:'Spheres of influence of the guilds, orders and armies.',
+ lang:'What\'s spoken where, local customs and tensions.',rumours:'Rumour hotspots. Small spots are minor gossip; large ones are big secrets. Revealed by the DM.'};
+const WM_HIDDEN_LENS={smuggle:1,danger:1,rumours:1};   // items in these lenses start hidden from players
+const WM_SEV=['','Low','Moderate','Severe'],WM_SEV_COL=['','#e0a030','#e06a20','#c81e1e'],WM_SEV_ODDS=[0,15,30,50];
+function wmKey(id){return 'lens_'+id;}
+function wmItemOpen(id){return wmIsOpen(wmKey(id),'v');}
+function wmZoneHas(z,x,y){
+ if(z.c)return Math.hypot(x-z.c[0],y-z.c[1])<=z.c[2];
+ if(z.e)return ((x-z.e[0])/z.e[2])**2+((y-z.e[1])/z.e[3])**2<=1;
+ const p=z.p;let ins=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [xi,yi]=p[i],[xj,yj]=p[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))ins=!ins;}return ins;}
+function wmZoneSvg(z,attrs){
+ if(z.c)return `<circle cx="${z.c[0]}" cy="${z.c[1]}" r="${z.c[2]}" ${attrs}/>`;
+ if(z.e)return `<ellipse cx="${z.e[0]}" cy="${z.e[1]}" rx="${z.e[2]}" ry="${z.e[3]}" ${attrs}/>`;
+ return `<polygon points="${z.p.map(q=>q.join(',')).join(' ')}" ${attrs}/>`;}
+function wmZoneCenter(z){if(z.c)return[z.c[0],z.c[1]];if(z.e)return[z.e[0],z.e[1]];let x=0,y=0;z.p.forEach(q=>{x+=q[0];y+=q[1];});return[x/z.p.length,y/z.p.length];}
+// ---- climate state (synced; DM sets it) ----
+function wmClim(){const c=wm.remote.climate||{};return{season:WL.seasons[c.season]?c.season:'spring',weather:WL.weather[c.weather]?c.weather:'clear'};}
+function wmClimZone(x,y){for(const z of WL.climate)if(wmZoneHas(z.z,x,y))return z.id;return'cl_temp';}
+// speed multipliers {foot,horse,cart} and whether carts are blocked, for a zone under current conditions
+function wmClimEffect(zid,season,weather){
+ let f=1,h=1,c=1,closed=false;
+ if(season==='winter'){
+  if(zid==='cl_high'){f=.6;h=.5;closed=true;}
+  else if(zid==='cl_south'){f=.8;h=.75;c=.6;}
+  else if(zid==='cl_north'){f=h=c=.85;}
+  else if(zid!=='cl_bad'){f=h=.9;c=.85;}}
+ if(season==='spring'){if(zid==='cl_river'){f=h=.85;c=.7;}else if(zid==='cl_elf'){f=h=c=.95;}}
+ if(season==='summer'&&zid==='cl_bad'){f=h=.6;c*=.7;}
+ if(season==='autumn'){if(zid==='cl_west'){f*=.9;h*=.9;c*=.8;}else if(zid==='cl_north'){f*=.9;h*=.9;c*=.9;}}
+ if(weather==='rain'){f*=.85;h*=.85;c*=(zid==='cl_river'?.6:.7);}
+ if(weather==='storm'){f*=.6;h*=(zid==='cl_high'?.5:.6);c*=.6;}
+ if(weather==='snow'){if(zid==='cl_high'||zid==='cl_south'||zid==='cl_north'){f*=.5;h*=.5;closed=true;}else if(zid==='cl_bad'){f*=.9;h*=.9;c*=.9;}else{f*=.7;h*=.65;c*=.6;}}
+ if(weather==='fog'){f*=.8;h*=.8;c*=.8;}
+ if(weather==='heat'){if(zid==='cl_bad'){f*=.5;h*=.5;c*=.5;}else{f*=.9;h*=.9;c*=.95;}}
+ return{foot:f,horse:h,cart:c,safe:f,closed};}
+function wmCartClosed(x,y){const C=wmClim();return wmClimEffect(wmClimZone(x,y),C.season,C.weather).closed;}
+// ---- danger zones the viewer knows about ----
+function wmKnownDangers(){return WL.danger.filter(d=>wm.dm||wmItemOpen(d.id));}
+function wmDangerAt(x,y){let s=0;for(const d of wmKnownDangers())if(wmZoneHas(d.z,x,y))s=Math.max(s,d.sev);return s;}
+// ---- drawing ----
+function wmLensDraw(){
+ const L=wm.lens||'politics',g=document.getElementById('wm-lens'),ov=document.getElementById('wm-lov');
+ const wrap=document.getElementById('wm-wrap');wrap.classList.toggle('show-borders',L==='politics');
+ let s='',h='';wm.lensEls=[];
+ const hid=id=>!wm.dm&&!wmItemOpen(id);const dmHidden=id=>wm.dm&&!wmItemOpen(id);
+ const label=(txt,x,y,cls,lid)=>{h+=`<div class="wm-zl ${cls||''}" data-lid="${lid||''}" data-x="${x}" data-y="${y}">${esc(txt)}</div>`;};
+ const P=l=>'M'+l.map(q=>q[0]+','+q[1]).join(' L');
+ if(L==='trade'){
+  WL.trade.forEach(t=>{const pts=wmTradePath(t);if(!pts)return;const w=[2.5,3.5,5.5,8][t.t];
+   s+=`<path d="${P(pts)}" class="wm-lz-line" style="stroke:#2a1406;stroke-width:${w+3}"/><path d="${P(pts)}" class="wm-lz-line tap" data-lid="${t.id}" style="stroke:${t.t?'#f2c230':'#9a8a70'};stroke-width:${w};${t.t?'':'stroke-dasharray:6 6'}"/>`;
+   const m=pts[Math.floor(pts.length/2)];label(t.n,m[0],m[1],'trade',t.id);});
+  WL.sea.forEach(t=>{const w=[2.5,3.5,5.5][t.t];s+=`<path d="${P(t.p)}" class="wm-lz-line tap" data-lid="${t.id}" style="stroke:#7fd3ff;stroke-width:${w};stroke-dasharray:10 7"/>`;const m=t.p[Math.floor(t.p.length/2)];label(t.n,m[0],m[1],'sea',t.id);});
+ }
+ if(L==='smuggle'){WL.smuggle.forEach(t=>{if(hid(t.id))return;const pts=wmSmugglePath(t);
+  s+=`<path d="${P(pts)}" class="wm-lz-line tap" data-lid="${t.id}" style="stroke:#b04ae0;stroke-width:4;stroke-dasharray:${t.dash?'3 6':'9 5'};opacity:${dmHidden(t.id)?.45:1}"/>`;
+  const m=pts[Math.floor(pts.length/2)];label(t.n+(dmHidden(t.id)?' (hidden)':''),m[0],m[1],'smug',t.id);});}
+ if(L==='danger'){WL.danger.forEach(d=>{if(hid(d.id))return;const c=WM_SEV_COL[d.sev];
+  s+=wmZoneSvg(d.z,`class="tap" data-lid="${d.id}" fill="${c}" fill-opacity="${dmHidden(d.id)?.12:.28}" stroke="${c}" stroke-width="2" stroke-dasharray="${dmHidden(d.id)?'6 5':'0'}"`);
+  const m=wmZoneCenter(d.z);label('⚠ '+d.n+(dmHidden(d.id)?' (hidden)':''),m[0],m[1],'dng',d.id);});}
+ if(L==='climate'){const C=wmClim();const cols={cl_high:'#cfe0ff',cl_bad:'#f0b050',cl_north:'#8fb8d8',cl_west:'#6fa0c8',cl_south:'#4f8a60',cl_elf:'#8fd08a',cl_river:'#a8c890'};
+  [...WL.climate].reverse().forEach(z=>{const e=wmClimEffect(z.id,C.season,C.weather);s+=wmZoneSvg(z.z,`class="tap" data-lid="${z.id}" fill="${cols[z.id]}" fill-opacity=".3" stroke="${cols[z.id]}" stroke-width="2"`);
+   const m=z.l||wmZoneCenter(z.z);label(z.n+(e.closed?' ⛔':''),m[0],m[1],'clim',z.id);});
+  h+=`<div class="wm-climbadge" id="wm-climbadge">${WL.seasons[C.season]} · ${WL.weather[C.weather]}</div>`;}
+ if(L==='resources'){WL.resources.forEach(r=>{h+=`<div class="wm-res ${r.k}" data-lid="${r.id}" data-x="${r.x}" data-y="${r.y}" title="${esc(r.n)}">${WL.resIcon[r.k]}</div>`;});}
+ if(L==='wars'){WL.wars.forEach(w=>{const c=w.now?'#e02020':'#d8c8a0';s+=`<path d="${P(w.p)}" class="wm-lz-line tap" data-lid="${w.id}" style="stroke:${c};stroke-width:4;stroke-dasharray:2 7;stroke-linecap:round"/>`;
+  w.b.forEach(b=>{h+=`<div class="wm-war${w.now?' now':''}" data-lid="${w.id}" data-x="${b[0]}" data-y="${b[1]}">⚔</div>`;});const m=w.p[Math.floor(w.p.length/2)];label(w.n,m[0],m[1],'war',w.id);});}
+ if(L==='religion'){WL.faiths.forEach(f=>{s+=wmZoneSvg(f.z,`class="tap" data-lid="${f.id}" fill="${f.col}" fill-opacity=".22" stroke="${f.col}" stroke-width="2"`);const m=wmZoneCenter(f.z);label(f.n,m[0],m[1]+(f.id==='fa_naut'?0:0),'rel',f.id);});
+  WL.holy.forEach((p,i)=>{h+=`<div class="wm-holy" data-lid="${p.f}" data-x="${p.x}" data-y="${p.y}" title="${esc(p.n)}">✦</div>`;});}
+ if(L==='factions'){WL.factions.forEach(f=>{s+=wmZoneSvg(f.z,`class="tap" data-lid="${f.id}" fill="${f.col}" fill-opacity=".2" stroke="${f.col}" stroke-width="2.5"`);const m=wmZoneCenter(f.z);label(f.n,m[0],m[1],'fac',f.id);});}
+ if(L==='lang'){WL.lang.forEach(f=>{s+=wmZoneSvg(f.z,`class="tap" data-lid="${f.id}" fill="${f.col}" fill-opacity=".22" stroke="${f.col}" stroke-width="2"`);const m=wmZoneCenter(f.z);label(f.n,m[0],m[1],'lng',f.id);});}
+ if(L==='rumours'){WL.rumours.forEach(r=>{if(hid(r.id))return;const R=[0,22,40,70][r.s];
+  s+=`<circle cx="${r.x}" cy="${r.y}" r="${R}" class="tap" data-lid="${r.id}" fill="url(#wm-rumgrad)" opacity="${dmHidden(r.id)?.45:1}"/>`;
+  if(wm.dm)label(r.n+(dmHidden(r.id)?' (hidden)':''),r.x,r.y,'rum',r.id);});}
+ // strokes and dashes are given in screen pixels; --z (set on every redraw) keeps them that size at any zoom
+ const zc=n=>`calc(${n}px * var(--z,1))`;
+ s=s.replace(/stroke-width="([\d.]+)"/g,(m,n)=>`style="stroke-width:${zc(n)}"`).replace(/stroke-dasharray="([\d. ]+)"/g,(m,v)=>v.trim()==='0'?'':`data-da="${v}"`)
+  .replace(/stroke-width:([\d.]+)/g,(m,n)=>'stroke-width:'+zc(n)).replace(/stroke-dasharray:([\d. ]+)/g,(m,v)=>'stroke-dasharray:'+v.trim().split(/\s+/).map(zc).join(' '));
+ g.innerHTML=s;ov.innerHTML=h;
+ g.querySelectorAll('[data-da]').forEach(e=>{e.style.strokeDasharray=e.dataset.da.trim().split(/\s+/).map(zc).join(' ');});
+ ov.querySelectorAll('[data-x]').forEach(e=>wm.lensEls.push({e,x:+e.dataset.x,y:+e.dataset.y}));
+ const pill=document.getElementById('wm-lenspill');pill.innerHTML=(WM_LENSES.find(l=>l[0]===L)||['',''])[1]+' &#9656;';pill.style.display=L==='none'?'none':'block';
+ document.querySelectorAll('#wm-lenses button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+ wmRender();}
+function wmLensPos(u){const g=document.getElementById('wm-lens');if(g)g.style.setProperty('--z',(1/wm.s).toFixed(4));(wm.lensEls||[]).forEach(o=>{o.e.style.left=(o.x*u+wm.tx)+'px';o.e.style.top=(o.y*u+wm.ty)+'px';});}
+const WM_TPATH={};
+function wmTradePath(t){if(WM_TPATH[t.id])return WM_TPATH[t.id];const a=WM.places.find(p=>p.id===t.from),b=WM.places.find(p=>p.id===t.to);if(!a||!b)return null;
+ const r=wmRoute([a.x,a.y],[b.x,b.y],'cart',{base:1});return WM_TPATH[t.id]=r.pts;}
+function wmSmugglePath(t){if(t.p)return t.p;if(WM_TPATH[t.id])return WM_TPATH[t.id];let pts=[];for(let i=1;i<t.w.length;i++){const r=wmRoute(t.w[i-1],t.w[i],'foot',{base:1});pts=pts.concat(i>1?r.pts.slice(1):r.pts);}return WM_TPATH[t.id]=pts;}
+function wmSetLens(l){wm.lens=l;try{localStorage.setItem('wp_wm_lens',l);}catch(e){}wmLensDraw();if(wm.sel&&(wm.sel.type==='lens'||wm.sel.type==='lensinfo'))wmCloseCard();}
+// ---- finding an item by id ----
+function wmLensItem(id){
+ const all=[['trade',WL.trade],['trade',WL.sea],['smuggle',WL.smuggle],['danger',WL.danger],['climate',WL.climate],['resources',WL.resources],['wars',WL.wars],['religion',WL.faiths],['factions',WL.factions],['lang',WL.lang],['rumours',WL.rumours]];
+ for(const [l,arr] of all){const it=arr.find(x=>x.id===id);if(it)return{l,it};}return null;}
+function wmItemXY(l,it){
+ if(it.x!=null)return[it.x,it.y];if(it.z)return wmZoneCenter(it.z);
+ const p=l==='trade'&&!it.p?wmTradePath(it):(l==='smuggle'?wmSmugglePath(it):it.p);return p?p[Math.floor(p.length/2)]:[768,512];}
+function wmOpenLens(id){const f=wmLensItem(id);if(!f)return;wm.sel={type:'lens',id,l:f.l,it:f.it};document.getElementById('wm-card').classList.add('on');wmRenderCard();const xy=wmItemXY(f.l,f.it);wmFlyTo(xy[0],xy[1],0.9);}
+function wmOpenLensInfo(){wm.sel={type:'lensinfo'};document.getElementById('wm-card').classList.add('on');wmRenderCard();}
+function wmLensCard(T,S,tabs,B){
+ const s=wm.sel;tabs.innerHTML='';let h='';
+ if(s.type==='lensinfo'){
+  const L=wm.lens;T.textContent=(WM_LENSES.find(x=>x[0]===L)||['',''])[1];S.textContent='Map lens';
+  h+=`<p>${WM_LENS_INFO[L]||''}</p>`;
+  if(L==='climate'){const C=wmClim();
+   h+=`<div class="wm-grp">Current conditions</div>`;
+   if(wm.dm){h+=`<div class="wm-climsel"><select id="wm-cs-season">${Object.entries(WL.seasons).map(([k,v])=>`<option value="${k}"${k===C.season?' selected':''}>${v}</option>`).join('')}</select><select id="wm-cs-weather">${Object.entries(WL.weather).map(([k,v])=>`<option value="${k}"${k===C.weather?' selected':''}>${v}</option>`).join('')}</select></div><div class="wm-note">Only you can change this; it updates for everyone.</div>`;}
+   else h+=`<p><b>${WL.seasons[C.season]} · ${WL.weather[C.weather]}</b> (set by your DM)</p>`;
+   h+=`<div class="wm-npc"><b>${WL.seasons[C.season]}</b><div>${WL.seasonInfo[C.season]}</div></div><div class="wm-npc"><b>${WL.weather[C.weather]}</b><div>${WL.weatherInfo[C.weather]}</div></div>`;
+   h+=`<div class="wm-grp">Speed in each zone right now</div><div class="wm-prices">`+WL.climate.map(z=>{const e=wmClimEffect(z.id,C.season,C.weather);const p=v=>Math.round(v*100)+'%';return`<div><span>${esc(z.n)}</span><span>${p(e.foot)} / ${p(e.horse)} / ${e.closed?'closed':p(e.cart)}</span></div>`;}).join('')+`<div><span><i>Foot / Horse / Cart</i></span><span></span></div></div>`;
+   h+=`<div class="wm-grp">All seasons</div>`+Object.entries(WL.seasons).map(([k,v])=>`<div class="wm-npc"><b>${v}</b><div>${WL.seasonInfo[k]}</div></div>`).join('');
+   h+=`<div class="wm-grp">All weather</div>`+Object.entries(WL.weather).map(([k,v])=>`<div class="wm-npc"><b>${v}</b><div>${WL.weatherInfo[k]}</div></div>`).join('');}
+  const lists={trade:[...WL.trade,...WL.sea],smuggle:WL.smuggle,danger:WL.danger,climate:WL.climate,resources:WL.resources,wars:WL.wars,religion:WL.faiths,factions:WL.factions,lang:WL.lang,rumours:WL.rumours};
+  const arr=(lists[L]||[]).filter(it=>!(WM_HIDDEN_LENS[L]&&!wm.dm&&!wmItemOpen(it.id)));
+  if(L==='resources'){h+=`<div class="wm-grp">Key</div>`+Object.entries(WL.resName).map(([k,v])=>`<div class="wm-leg"><span class="wm-res ${k} inline">${WL.resIcon[k]}</span>${v}</div>`).join('');}
+  if(L==='danger'){h+=`<div class="wm-grp">Key</div>`+[1,2,3].map(i=>`<div class="wm-leg"><i style="background:${WM_SEV_COL[i]};opacity:.7"></i>${WM_SEV[i]} danger (+${WM_SEV_ODDS[i]}% encounters/day)</div>`).join('');}
+  if(arr.length)h+=`<div class="wm-grp">${arr.length} on the map</div>`+arr.map(it=>`<div class="wm-ri" data-go="${it.id}"><b>${esc(it.n)}${WM_HIDDEN_LENS[L]&&!wmItemOpen(it.id)?' <span style="color:#a02020">(hidden)</span>':''}</b><span>${esc(it.k||it.g||it.who||it.when||(it.sev?WM_SEV[it.sev]+' danger':'')||'')}</span></div>`).join('');
+  else if(WM_HIDDEN_LENS[L])h+=`<div class="wm-lock"><div class="ic">&#128274;</div>Nothing discovered yet.</div>`;
+  if(L==='none'||L==='politics')h+='';
+  B.innerHTML=h;B.scrollTop=0;
+  B.querySelectorAll('[data-go]').forEach(e=>e.addEventListener('click',()=>wmOpenLens(e.dataset.go)));
+  const ss=document.getElementById('wm-cs-season'),sw=document.getElementById('wm-cs-weather');
+  const save=()=>{wm.remote.climate={season:ss.value,weather:sw.value};wmPut('climate',wm.remote.climate);WM_CLEAR_GRAPHS();wmLensDraw();wmRenderCard();if(wm.mode==='measure')wmMeasureDraw();};
+  if(ss){ss.addEventListener('change',save);sw.addEventListener('change',save);}
+  return;}
+ const it=s.it,l=s.l,hidable=WM_HIDDEN_LENS[l];T.textContent=it.n;
+ const sub={trade:it.p?'Sea / lake lane':'Trade route',smuggle:'Smuggling route',danger:'Danger zone',climate:'Climate zone',resources:'Resource',wars:'Old war',religion:'Faith',factions:'Faction',lang:'Language & culture',rumours:'Rumour'}[l];
+ S.textContent=sub;
+ if(hidable&&wm.dm){const on=wmItemOpen(it.id);h+=`<div class="wm-dmbar"><span>${on?'&#128065; Players can see this':'&#128584; Hidden from players'}</span><button class="${on?'off':''}" id="wm-lens-tog">${on?'Hide':'Reveal'}</button></div>`;}
+ if(l==='trade'){h+=`<dl class="wm-facts"><dt>Goods</dt><dd>${esc(it.g)}</dd><dt>Traffic</dt><dd>${['None (halted)','Light','Busy','Very busy'][it.t]}</dd>${it.from?`<dt>Between</dt><dd>${esc(WM.places.find(p=>p.id===it.from).n)} &harr; ${esc(WM.places.find(p=>p.id===it.to).n)}</dd>`:''}</dl><p>${esc(it.d)}</p>`;}
+ else if(l==='smuggle'){h+=`<dl class="wm-facts"><dt>Cargo</dt><dd>${esc(it.g)}</dd></dl><p>${esc(it.d)}</p>`;}
+ else if(l==='danger'){h+=`<dl class="wm-facts"><dt>Threat</dt><dd>${esc(it.k)}</dd><dt>Severity</dt><dd style="color:${WM_SEV_COL[it.sev]};font-weight:700">${WM_SEV[it.sev]}</dd><dt>Encounters</dt><dd>+${WM_SEV_ODDS[it.sev]}% per day inside</dd></dl><p>${esc(it.d)}</p>`;}
+ else if(l==='climate'){const C=wmClim(),e=wmClimEffect(it.id,C.season,C.weather),p=v=>Math.round(v*100)+'%';
+  h+=`<dl class="wm-facts"><dt>Climate</dt><dd>${esc(it.k)}</dd><dt>Right now</dt><dd>${WL.seasons[C.season]} · ${WL.weather[C.weather]}</dd><dt>Foot</dt><dd>${p(e.foot)} speed</dd><dt>Horse</dt><dd>${p(e.horse)} speed</dd><dt>Cart</dt><dd>${e.closed?'<b style="color:#a02020">Impassable</b>':p(e.cart)+' speed'}</dd></dl><p>${esc(it.d)}</p><p><a href="#" id="wm-climall">See all seasons and weather &rsaquo;</a></p>`;}
+ else if(l==='resources'){h+=`<dl class="wm-facts"><dt>Type</dt><dd>${WL.resIcon[it.k]} ${WL.resName[it.k]}</dd></dl><p>${esc(it.d)}</p>`;}
+ else if(l==='wars'){h+=`<dl class="wm-facts"><dt>When</dt><dd>${esc(it.when)}</dd><dt>Who</dt><dd>${esc(it.side)}</dd></dl><p>${esc(it.d)}</p><div class="wm-grp">Battles</div>`+it.b.map(b=>`<div class="wm-rum" style="font-style:normal">⚔ ${esc(b[2])}</div>`).join('');}
+ else if(l==='religion'){h+=`<dl class="wm-facts"><dt>Followers</dt><dd>${esc(it.who)}</dd></dl><p>${esc(it.d)}</p>`;const hs=WL.holy.filter(x=>x.f===it.id);if(hs.length)h+=`<div class="wm-grp">Holy sites</div>`+hs.map(x=>`<div class="wm-rum" style="font-style:normal">✦ ${esc(x.n)}</div>`).join('');}
+ else if(l==='factions'){h+=`<dl class="wm-facts"><dt>Type</dt><dd>${esc(it.k)}</dd></dl><p>${esc(it.d)}</p>`;}
+ else if(l==='lang'){h+=`<p>${esc(it.d)}</p><div class="wm-grp">Customs & tensions</div><p>${esc(it.c)}</p>`;}
+ else if(l==='rumours'){h+=`<dl class="wm-facts"><dt>Size</dt><dd>${['','Minor gossip','Notable','A big secret'][it.s]}</dd></dl><div class="wm-rum">${esc(it.d)}</div>`;}
+ B.innerHTML=h;B.scrollTop=0;
+ const tg=document.getElementById('wm-lens-tog');if(tg)tg.addEventListener('click',()=>{wmToggleUnlock(wmKey(it.id),'v');});
+ const ca=document.getElementById('wm-climall');if(ca)ca.addEventListener('click',e=>{e.preventDefault();wmOpenLensInfo();});}
+
+
+// what the current lens has under a tap: drawn shapes first, then zones by geometry
+function wmLensHit(target,x,y){
+ const L=wm.lens;if(!L||L==='none'||L==='politics')return null;
+ const t=target&&target.closest&&target.closest('[data-lid]');if(t&&t.dataset.lid)return t.dataset.lid;
+ const u=wm.s*WM_PX,tol=16/u;
+ const vis=it=>!(WM_HIDDEN_LENS[L]&&!wm.dm&&!wmItemOpen(it.id));
+ const segD=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;let k=l?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l:0;k=Math.max(0,Math.min(1,k));return Math.hypot(p[0]-a[0]-k*dx,p[1]-a[1]-k*dy);};
+ const nearLine=pts=>{for(let i=1;i<pts.length;i++)if(segD([x,y],pts[i-1],pts[i])<=tol)return true;return false;};
+ if(L==='trade'){for(const t of WL.trade){const p=wmTradePath(t);if(p&&nearLine(p))return t.id;}for(const t of WL.sea)if(nearLine(t.p))return t.id;return null;}
+ if(L==='smuggle'){for(const t of WL.smuggle)if(vis(t)&&nearLine(wmSmugglePath(t)))return t.id;return null;}
+ if(L==='wars'){for(const w of WL.wars){if(nearLine(w.p))return w.id;for(const b of w.b)if(Math.hypot(b[0]-x,b[1]-y)<=tol)return w.id;}return null;}
+ if(L==='resources'){let b=null,bd=tol*1.3;WL.resources.forEach(r=>{const d=Math.hypot(r.x-x,r.y-y);if(d<bd){bd=d;b=r.id;}});return b;}
+ if(L==='rumours'){let b=null,bd=1e9;WL.rumours.forEach(r=>{if(!vis(r))return;const d=Math.hypot(r.x-x,r.y-y);if(d<=[0,22,40,70][r.s]&&d<bd){bd=d;b=r.id;}});return b;}
+ const zones={danger:WL.danger,climate:WL.climate,religion:WL.faiths,factions:WL.factions,lang:WL.lang}[L]||[];
+ // smallest zone that contains the tap wins (so nested zones can still be tapped)
+ let best=null,ba=1e12;zones.forEach(z=>{if(!vis(z)||!wmZoneHas(z.z,x,y))return;const a=z.z.c?Math.PI*z.z.c[2]**2:z.z.e?Math.PI*z.z.e[2]*z.z.e[3]:wmPolyArea(z.z.p);if(a<ba){ba=a;best=z.id;}});
+ return best;}
+function wmPolyArea(p){let a=0;for(let i=0,j=p.length-1;i<p.length;j=i++)a+=(p[j][0]+p[i][0])*(p[j][1]-p[i][1]);return Math.abs(a/2);}
+
 // ===== BOOT =====
 document.addEventListener('DOMContentLoaded',()=>{
   loadLocal();
