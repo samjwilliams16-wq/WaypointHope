@@ -1195,7 +1195,7 @@ body.wm-on #btt{display:none!important}
     <button class="sync-btn" id="room-join">Join</button>
     <button class="sync-btn" id="room-new">New Room</button>
   </div>
-  <div class="bm-hint" id="sync-detail" style="margin-top:-6px;margin-bottom:14px">Create a room and share the 6-letter code. Changes sync automatically every 3 seconds.</div>
+  <div class="bm-hint" id="sync-detail" style="margin-top:-6px;margin-bottom:14px">Create a room and share the 6-letter code. Changes appear on everyone's screen instantly. Your room reconnects by itself when you reopen the site.</div>
 
   <div class="bm-section-title">Character Tracker</div>
   <div class="ct-grid" id="ct-grid"></div>
@@ -1394,7 +1394,7 @@ body.wm-on #btt{display:none!important}
     <div class="wm-leg"><i style="background:#f0cc70;border-radius:50%;width:14px;height:14px;border:2px solid #3a2410"></i>Landmark</div>
     <div class="wm-leg"><i style="background:#c0283e;border:1px solid #f0cc70"></i>The party</div>
     <div class="wm-note">Tap any name for its card. Smaller places appear as you zoom in. The map is roughly 400&nbsp;km across.</div>
-    <div class="wm-note" style="opacity:.7">Version: build 8 (4 Dec)</div>
+    <div class="wm-note" style="opacity:.7">Version: build 9 (4 Dec)</div>
   </div>
   <div class="wm-pop" id="wm-p-dm">
     <h4>DM Controls</h4>
@@ -1488,68 +1488,147 @@ async function createRoom(){
     document.getElementById('sync-detail').innerHTML='Share this code with players: <strong style="color:#f0cc70;font-family:Cinzel,serif;font-size:20px;letter-spacing:3px">'+id+'</strong>';
   }catch(e){setSyncStatus('error','Could not create room &#8212; check your connection.');}
 }
-async function pullState(){
+// ---- Live room sync ----
+// Every device streams the room from Firebase and is told the instant anything changes.
+// Edits are sent as small patches (only the parts that changed), never the whole room, so two people
+// editing different things at once never overwrite each other, and moving a token doesn't re-upload map images.
+let rsBase=null;        // JSON of the room as Firebase last had it (what our local edits are measured against)
+let rsMirror=null;      // live copy of the room on the server
+let rsES=null,rsPollT=null,rsFails=0,rsFresh=true,rsPushing=false,rsLastTs=null;
+const RS_DEPTH=5;
+function rsIsObj(o){return o&&typeof o==='object';}
+// list the smallest set of paths that turn a into b (arrays that change length are sent whole)
+function rsDiff(a,b,p,out,d){
+  if(JSON.stringify(a)===JSON.stringify(b))return;
+  const arrA=Array.isArray(a),arrB=Array.isArray(b);
+  if(d<RS_DEPTH&&rsIsObj(a)&&rsIsObj(b)&&arrA===arrB&&(!arrA||a.length===b.length)){
+    new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{if(d===0&&k==='updatedAt')return;rsDiff(a[k],b[k],(p?p+'/':'')+k,out,d+1);});
+    return;}
+  out[p]=b===undefined?null:b;
+}
+function rsSet(o,path,v){
+  const parts=path.split('/').filter(Boolean);if(!parts.length)return v;
+  let c=o;for(let i=0;i<parts.length-1;i++){if(!rsIsObj(c[parts[i]]))c[parts[i]]={};c=c[parts[i]];}
+  const k=parts[parts.length-1];if(v===null||v===undefined){if(Array.isArray(c)&&String(+k)===k&&+k===c.length-1)c.pop();else delete c[k];}else c[k]=v;
+  return o;
+}
+function rsNorm(o){const keep=state;state=rsIsObj(o)?o:{};normState();const r=state;state=keep;return r;}
+function rsClone(o){return JSON.parse(JSON.stringify(o));}
+function rsPending(){if(rsBase===null)return {};const out={};rsDiff(JSON.parse(rsBase),state,'',out,0);return out;}
+// a new copy of the room has arrived: keep any edits of ours that haven't gone up yet, and redraw what changed
+function rsApplyRemote(){
+  const R=rsNorm(rsClone(rsMirror||{}));
+  const before=JSON.stringify(state),prev=state;
+  if(rsFresh){
+    rsFresh=false;
+    if(!rsMirror||!Object.keys(rsMirror).length){   // brand-new empty room: put our copy in it
+      rsBase=JSON.stringify(rsNorm({}));schedulePush();rsStatusOk();return;}
+    state=R;rsBase=JSON.stringify(R);
+  }else{
+    const mine=rsPending();
+    const merged=rsClone(R);Object.entries(mine).forEach(([p,v])=>rsSet(merged,p,v));
+    state=rsNorm(merged);rsBase=JSON.stringify(R);
+    if(Object.keys(mine).length)schedulePush();
+  }
+  saveLocal();rsStatusOk();
+  if(JSON.stringify(state)===before)return;
+  rsRender(prev);
+}
+function rsRender(prev){
+  const rMap=(state.maps||[]).find(m=>m.id===state.activeMapId);
+  const lMap=(prev.maps||[]).find(m=>m.id===prev.activeMapId);
+  const rPing=rMap&&rMap.lastPing,lPing=lMap&&lMap.lastPing;
+  const newPing=rPing&&(!lPing||rPing.t>lPing.t)&&(Date.now()-rPing.t<10000);
+  const mapChanged=window._lastMapId!==state.activeMapId||JSON.stringify((prev.maps||[]).map(m=>m.id))!==JSON.stringify((state.maps||[]).map(m=>m.id))||(rMap&&rMap.imgData||null)!==(lMap&&lMap.imgData||null);
+  try{
+    if(mapChanged){window._lastMapId=state.activeMapId;if(window._bmRefreshSel)window._bmRefreshSel();if(window._bmLoadMap)window._bmLoadMap(state.activeMapId);}
+    renderDiscoveredIngs();
+    const activeView=document.querySelector('.view.active');
+    const viewId=activeView?activeView.id:'';
+    const ae=document.activeElement;
+    const typing=v=>ae&&ae.closest&&ae.closest(v)&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName);
+    const rm=getMap();
+    if(rm&&(rm.gridSize||64)!==bm.gridSize){bm.gridSize=rm.gridSize||64;const gsl=document.getElementById('bm-grid-slider');if(gsl)gsl.value=bm.gridSize;const gl=document.getElementById('bm-grid-size-label');if(gl)gl.textContent=Math.round(1000/bm.gridSize)+' across';if(window._bmDrawGrid)window._bmDrawGrid();}
+    if(state.bmViewLocked){bm.scale=1;bm.tx=0;bm.ty=0;bmApply();}
+    if(window._bmLockUI)window._bmLockUI();
+    if(viewId==='view-map'){if(!bm.dragToken)renderBattlemapTokens();}
+    else if(viewId==='view-tools'){if(typing('#view-tools'))window._toolsRenderPending=true;else{renderTracker();renderInitiative();}}
+    else if(viewId==='view-dm'){if(typing('#view-dm'))window._dmRenderPending=true;else renderDMPanel();}
+    else renderAll();
+    if(newPing&&window.showRemotePing)window.showRemotePing(rPing.xPct,rPing.yPct);
+  }catch(e){console.warn('render after sync',e);}
+}
+function rsStatusOk(){const t=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});setSyncStatus('ok','Live &#8212; Room <strong style="color:#f0cc70;letter-spacing:2px">'+roomId+'</strong> &#183; '+t);}
+async function rsExplainError(){
+  try{const r=await fetch(FB_URL+'/'+roomId+'/updatedAt.json',{cache:'no-store'});
+    if(r.status===401||r.status===403){setSyncStatus('error','Firebase rules are blocking sync &#8212; see the setup steps');return;}}catch(e){}
+  setSyncStatus('warn','No connection &#8212; changes are saved on this device and will send when you\'re back online');
+}
+async function pullState(){   // fallback for browsers without streaming: poll, but only download when something changed
   if(!roomId)return;
   try{
-    // Cheap check first: only download the whole room (maps included) when something has changed
     const tsRes=await fetch(FB_URL+'/'+roomId+'/updatedAt.json',{cache:'no-store'});
-    if(!tsRes.ok)throw new Error('pull '+tsRes.status);
-    const remoteTs=await tsRes.json();
-    let remote=null;
-    if(remoteTs&&remoteTs>state.updatedAt){
-      const res=await fetch(fbUrl(roomId),{cache:'no-store'});
-      if(!res.ok)throw new Error('pull '+res.status);
-      remote=await res.json();
-    }
-    if(remote&&remote.updatedAt>state.updatedAt){
-      const rMap=(remote.maps||[]).find(m=>m.id===remote.activeMapId);
-      const lMap=(state.maps||[]).find(m=>m.id===state.activeMapId);
-      const rPing=rMap&&rMap.lastPing,lPing=lMap&&lMap.lastPing;
-      const newPing=rPing&&(!lPing||rPing.t>lPing.t)&&(Date.now()-rPing.t<10000);
-      const mapChanged=window._lastMapId!==remote.activeMapId||JSON.stringify((state.maps||[]).map(m=>m.id))!==JSON.stringify((remote.maps||[]).map(m=>m.id));
-      state=remote;saveLocal();
-      if(!state.discoveredIngredients)state.discoveredIngredients={};
-      normState();
-      if(mapChanged){window._lastMapId=state.activeMapId;if(window._bmRefreshSel)window._bmRefreshSel();if(window._bmLoadMap)window._bmLoadMap(state.activeMapId);}
-      renderDiscoveredIngs();
-      const activeView=document.querySelector('.view.active');
-      const viewId=activeView?activeView.id:'';
-      const typing=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#view-tools')&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
-      const rm=getMap();
-      if(rm&&(rm.gridSize||64)!==bm.gridSize){bm.gridSize=rm.gridSize||64;const gsl=document.getElementById('bm-grid-slider');if(gsl)gsl.value=bm.gridSize;const gl=document.getElementById('bm-grid-size-label');if(gl)gl.textContent=Math.round(1000/bm.gridSize)+' across';if(window._bmDrawGrid)window._bmDrawGrid();}
-      if(state.bmViewLocked){bm.scale=1;bm.tx=0;bm.ty=0;bmApply();}
-      if(viewId==='view-map'){renderBattlemapTokens();}
-      else if(viewId==='view-tools'){if(typing)window._toolsRenderPending=true;else{renderTracker();renderInitiative();}}
-      else if(viewId==='view-dm'){renderDMPanel();}
-      else renderAll();
-      if(newPing&&window.showRemotePing)window.showRemotePing(rPing.xPct,rPing.yPct);
-    }
-    const t=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-    setSyncStatus('ok','Updated '+t+' &#8212; Room <strong style="color:#f0cc70;letter-spacing:2px">'+roomId+'</strong>');
-  }catch(e){setSyncStatus('warn','Sync error &#8212; retrying...');}
+    if(!tsRes.ok)throw new Error(tsRes.status);
+    const ts=await tsRes.json();
+    if(ts!==rsLastTs||rsBase===null){
+      const res=await fetch(fbUrl(roomId),{cache:'no-store'});if(!res.ok)throw new Error(res.status);
+      rsMirror=await res.json()||{};rsLastTs=ts;rsApplyRemote();
+    }else rsStatusOk();
+  }catch(e){rsExplainError();}
+}
+function rsStream(){
+  if(rsES){rsES.close();rsES=null;}
+  if(!roomId)return;
+  if(!('EventSource' in window)){pullState();clearInterval(rsPollT);rsPollT=setInterval(pullState,3000);return;}
+  const id=roomId;
+  rsES=new EventSource(fbUrl(id));
+  rsES.addEventListener('put',ev=>{if(id!==roomId)return;const m=JSON.parse(ev.data);if(m.path==='/')rsMirror=m.data||{};else{if(!rsIsObj(rsMirror))rsMirror={};rsSet(rsMirror,m.path,m.data);}rsFails=0;rsApplyRemote();});
+  rsES.addEventListener('patch',ev=>{if(id!==roomId)return;const m=JSON.parse(ev.data);if(!rsIsObj(rsMirror))rsMirror={};Object.entries(m.data||{}).forEach(([k,v])=>rsSet(rsMirror,(m.path==='/'?'':m.path)+'/'+k,v));rsFails=0;rsApplyRemote();});
+  rsES.addEventListener('keep-alive',()=>{rsFails=0;});
+  rsES.addEventListener('cancel',()=>{rsExplainError();});
+  rsES.onerror=()=>{rsFails++;
+    if(rsES&&rsES.readyState===2){rsES=null;rsExplainError();setTimeout(()=>{if(id===roomId&&!rsES&&!rsPollT)rsStream();},5000);}
+    else if(rsFails>3)rsExplainError();
+    if(rsFails>6&&!rsPollT){if(rsES){rsES.close();rsES=null;}pullState();rsPollT=setInterval(pullState,4000);}};
 }
 async function pushState(){
-  state.updatedAt=Date.now();saveLocal();
-  if(!roomId)return;
+  clearTimeout(pendingPush);pendingPush=null;
+  saveLocal();
+  if(!roomId||rsBase===null)return;           // not connected yet: sent once the room has loaded
+  if(rsPushing){schedulePush();return;}
+  const out=rsPending();
+  if(!Object.keys(out).length)return;
+  state.updatedAt=Date.now();out.updatedAt=state.updatedAt;
+  const sentBase=JSON.parse(rsBase);Object.entries(out).forEach(([p,v])=>rsSet(sentBase,p,v));
+  const prevBase=rsBase;rsBase=JSON.stringify(rsNorm(sentBase));rsPushing=true;
   try{
-    await fetch(fbUrl(roomId),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(state)});
-  }catch(e){setSyncStatus('warn','Saved locally &#8212; push failed');}
+    const r=await fetch(fbUrl(roomId),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(out)});
+    if(!r.ok)throw new Error(r.status);
+    rsStatusOk();
+  }catch(e){
+    if(rsBase===JSON.stringify(rsNorm(sentBase)))rsBase=prevBase;   // not sent: keep it pending and try again
+    const m=String(e.message);
+    setSyncStatus(m==='401'||m==='403'?'error':'warn',m==='401'||m==='403'?'Couldn\'t save: Firebase rules are blocking sync &#8212; see the setup steps':'Saved on this device &#8212; will send when back online');
+    clearTimeout(pendingPush);pendingPush=setTimeout(pushState,5000);
+  }finally{rsPushing=false;}
 }
-function schedulePush(){saveLocal();clearTimeout(pendingPush);pendingPush=setTimeout(pushState,1200);}
+function schedulePush(){saveLocal();clearTimeout(pendingPush);pendingPush=setTimeout(pushState,250);}
 function joinRoom(id){
   roomId=id;localStorage.setItem('wp_room',id);
   document.getElementById('room-input').value=id;
   setSyncStatus('ok','Joining room...');
-  clearInterval(syncInterval);
-  pullState();
-  syncInterval=setInterval(pullState,3000);
+  clearInterval(syncInterval);clearInterval(rsPollT);rsPollT=null;
+  rsBase=null;rsMirror=null;rsFresh=true;rsLastTs=null;rsFails=0;
+  rsStream();
 }
+window.addEventListener('online',()=>{if(roomId){if(!rsES&&!rsPollT)rsStream();schedulePush();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(pendingPush)pushState();}else if(roomId&&(!rsES||rsES.readyState===2)&&!rsPollT)rsStream();});
 function setSyncStatus(s,msg){
   const dot=document.getElementById('sync-dot'),txt=document.getElementById('sync-text');
   dot.style.background=s==='ok'?'#5a9a5a':s==='warn'?'#d4aa50':'#c43030';
   txt.innerHTML=msg;
 }
-document.addEventListener('focusout',()=>{setTimeout(()=>{if(window._toolsRenderPending&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#view-tools')&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))){window._toolsRenderPending=false;renderTracker();renderInitiative();}},50);});
+document.addEventListener('focusout',()=>{setTimeout(()=>{if(window._toolsRenderPending&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#view-tools')&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))){window._toolsRenderPending=false;renderTracker();renderInitiative();}if(window._dmRenderPending&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#view-dm')&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))){window._dmRenderPending=false;renderDMPanel();}},50);});
 function renderAll(){renderTracker();renderInitiative();renderBattlemapTokens();if(typeof renderDiscoveredIngs==='function')renderDiscoveredIngs();}
 
 // ===== VIEW SWITCHING =====
@@ -1605,7 +1684,6 @@ function initUI(){
   document.getElementById('room-join').addEventListener('click',()=>{
     const id=document.getElementById('room-input').value.trim().toUpperCase();
     if(!id)return;
-    if(id!==roomId)state.updatedAt=0;   // joining a room: take the room's copy rather than overwrite it
     joinRoom(id);
   });
   document.getElementById('room-input').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('room-join').click();});
@@ -4587,6 +4665,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   initDMPanel();
   initLoot();
   renderDiscoveredIngs();
+  if(roomId)joinRoom(roomId);
   setTimeout(buildSearchIndex,600);
   if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 });

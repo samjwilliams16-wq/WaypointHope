@@ -1,6 +1,6 @@
 // The Waypoint System: offline support.
 // Bump VERSION whenever you upload a new map.jpg or borders.png so phones fetch the new one.
-const VERSION = 'waypoint-v8';
+const VERSION = 'waypoint-v9';
 const CORE = ['./', 'index.html', 'manifest.json'];
 
 self.addEventListener('install', e => {
