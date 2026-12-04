@@ -485,6 +485,10 @@ hr.rule{border:none;border-top:1px solid #3a2e16;margin:28px 0}
 .wm-risk{font-size:12px}
 .wm-m-clim{font-size:12px;color:#7a5a2c}.wm-m-clim a{color:#7a4f1c}
 #wm-m-modes{flex-wrap:wrap}
+#wm-meas .acts.ro,#wm-meas.ro .acts.own,#wm-meas.ro #wm-m-modes,#wm-meas.ro label{display:none}
+#wm-meas.ro .acts.ro{display:flex}
+#wm-m-who{font-size:12px;color:#7a4f1c;margin-bottom:4px}#wm-m-who b{font-family:inherit;font-size:12px}
+#wm-wrap.routeview #wm-lenspill{display:none!important}
 #wm-sync{position:absolute;left:12px;bottom:14px;z-index:14;font-size:11px;color:#fff8e8;text-shadow:0 0 3px #000;pointer-events:none;display:flex;align-items:center;gap:6px}
 #wm-sync i{width:8px;height:8px;border-radius:50%;background:#8a7035;display:inline-block}
 #wm-sync.live i{background:#5ac85a}
@@ -1394,7 +1398,7 @@ body.wm-on #btt{display:none!important}
     <div class="wm-leg"><i style="background:#f0cc70;border-radius:50%;width:14px;height:14px;border:2px solid #3a2410"></i>Landmark</div>
     <div class="wm-leg"><i style="background:#c0283e;border:1px solid #f0cc70"></i>The party</div>
     <div class="wm-note">Tap any name for its card. Smaller places appear as you zoom in. The map is roughly 400&nbsp;km across.</div>
-    <div class="wm-note" style="opacity:.7">Version: build 9 (4 Dec)</div>
+    <div class="wm-note" style="opacity:.7">Version: build 10 (4 Dec)</div>
   </div>
   <div class="wm-pop" id="wm-p-dm">
     <h4>DM Controls</h4>
@@ -1405,11 +1409,13 @@ body.wm-on #btt{display:none!important}
   </div>
   <div id="wm-hint"></div>
   <div id="wm-meas">
+    <div id="wm-m-who"></div>
     <b id="wm-m-km">Tap the map to start</b>
     <div id="wm-m-modes"><button data-m="foot">&#128694; Foot</button><button data-m="horse">&#128014; Horse</button><button data-m="cart">&#128763; Cart</button><button data-m="safe">&#128737; Safest</button></div>
     <label><input type="checkbox" id="wm-m-roads" checked> Follow roads</label>
     <div id="wm-m-rows"></div>
-    <div class="acts"><button id="wm-m-undo">Undo</button><button id="wm-m-clear">Clear</button><button id="wm-m-done">Done</button></div>
+    <div class="acts own"><button id="wm-m-undo">Undo</button><button id="wm-m-clear">Clear</button><button id="wm-m-done">Done</button></div>
+    <div class="acts ro"><button id="wm-m-hide">Hide</button><button id="wm-m-wipe">Clear for everyone</button></div>
   </div>
   <div id="wm-sync"><i></i><span>Offline</span></div>
   <div id="wm-scale"><span id="wm-scale-t">50 km</span><div class="bar" id="wm-scale-b"></div></div>
@@ -3267,6 +3273,7 @@ function wmInit(){
   if(img.complete&&img.naturalWidth)go();else{img.addEventListener('load',go,{once:true});go();}
   window.addEventListener('resize',()=>{if(document.body.classList.contains('wm-on')){const c=wm.s/wm.fit;wmFit(true);wm.s=Math.max(wm.fit,wm.fit*c);wmClamp();wmRender();}});
   wmLensDraw();
+  wm.routeSigSeen=JSON.stringify(wm.remote.route||null);wmMeasureDraw();
   wmSyncStart();
 }
 
@@ -3394,7 +3401,7 @@ function wmGestures(wrap){
 }
 function wmTap(target,cx,cy){
   const [x,y]=wmToMap(cx,cy);
-  if(wm.mode==='measure'){if(wm.meas.length>=WM_MAX_STOPS){wmHint('Max '+WM_MAX_STOPS+' stops: undo or clear first',1800);return;}wm.meas.push([x,y]);wmMeasureDraw();return;}
+  if(wm.mode==='measure'){if(wm.meas.length>=WM_MAX_STOPS){wmHint('Max '+WM_MAX_STOPS+' stops: undo or clear first',1800);return;}wm.meas.push([x,y]);wmMeasureDraw();wmRoutePublish();return;}
   if(wm.mode==='pin'){wmSetPin(x,y);wmSetMode(null);return;}
   const el=target&&target.closest&&target.closest('[data-pid],[data-mid],[data-party]');
   if(el){
@@ -3431,12 +3438,14 @@ function wmUI(){
   document.getElementById('wm-dm-pin').addEventListener('click',()=>{wmClosePops();wmSetMode('pin');});
   document.getElementById('wm-dm-hidepin').addEventListener('click',()=>{wmClosePops();wmPut('pin',null);wm.remote.pin=null;wmRender();wmHint('Party pin hidden',1500);});
   document.querySelectorAll('#wm-p-layers .wm-tog').forEach(t=>t.addEventListener('click',()=>{const k=t.dataset.layer;wm.layers[k]=!wm.layers[k];wmApplyLayers();try{localStorage.setItem('wp_wm_layers',JSON.stringify(wm.layers));}catch(e){}}));
-  document.getElementById('wm-b-measure').addEventListener('click',()=>{wmClosePops();wmSetMode(wm.mode==='measure'?null:'measure');});
-  document.getElementById('wm-m-undo').addEventListener('click',()=>{wm.meas.pop();wmMeasureDraw();});
-  document.getElementById('wm-m-clear').addEventListener('click',()=>{wm.meas=[];wmMeasureDraw();});
-  document.getElementById('wm-m-done').addEventListener('click',()=>wmSetMode(null));
-  document.getElementById('wm-m-roads').addEventListener('change',wmMeasureDraw);
-  document.querySelectorAll('#wm-m-modes button').forEach(b=>b.addEventListener('click',()=>{wm.mmode=b.dataset.m;wmMeasureDraw();}));
+  document.getElementById('wm-b-measure').addEventListener('click',()=>{wmClosePops();if(wm.mode==='measure')wmRouteDone();else wmRouteStart();});
+  document.getElementById('wm-m-undo').addEventListener('click',()=>{wm.meas.pop();wmMeasureDraw();wmRoutePublish();});
+  document.getElementById('wm-m-clear').addEventListener('click',()=>{wm.meas=[];wmMeasureDraw();wmRoutePublish();});
+  document.getElementById('wm-m-done').addEventListener('click',wmRouteDone);
+  document.getElementById('wm-m-hide').addEventListener('click',()=>{const R=wmSharedRoute();if(R)wm.routeHidden=wmRouteSig(R);wmMeasureDraw();});
+  document.getElementById('wm-m-wipe').addEventListener('click',()=>{if(!confirm('Clear this route from everyone\'s map?'))return;wm.remote.route=null;wmPut('route',null);wmMeasureDraw();});
+  document.getElementById('wm-m-roads').addEventListener('change',()=>{wmMeasureDraw();wmRoutePublish();});
+  document.querySelectorAll('#wm-m-modes button').forEach(b=>b.addEventListener('click',()=>{if(wm.mode!=='measure')return;wm.mmode=b.dataset.m;wmMeasureDraw();wmRoutePublish();}));
   document.getElementById('wm-b-party').addEventListener('click',()=>{const p=wm.remote.pin;if(p&&!p.hidden&&p.x!=null)wmFlyTo(p.x,p.y,1.2);else wmHint('The party\'s location hasn\'t been set',1800);});
   document.getElementById('wm-cx').addEventListener('click',wmCloseCard);
   const q=document.getElementById('wm-q');
@@ -3460,7 +3469,7 @@ function wmSetMode(m){
   document.getElementById('wm-meas').classList.toggle('on',m==='measure');
   if(m==='measure'){wmCloseCard();wmHint('Tap up to 5 stops along your journey',2500);wmMeasureDraw();}
   else if(m==='pin')wmHint('Tap where the party is',0);
-  else{document.getElementById('wm-hint').classList.remove('on');wm.meas=[];wmMeasureDraw();}
+  else{document.getElementById('wm-hint').classList.remove('on');wm.meas=[];clearInterval(wm.routeBeat);wmMeasureDraw();}
 }
 // ---------- road routing ----------
 // Graph of the traced road network. Roads are cheap, cross-country hops between nearby roads cost 3x,
@@ -3550,8 +3559,17 @@ function wmJourney(mode,follow){
 }
 function wmMeasureDraw(){
   const g=document.getElementById('wm-mline');
-  const follow=(document.getElementById('wm-m-roads')||{checked:true}).checked;
-  const mode=wm.mmode||'foot';
+  // your own route while you plan it, otherwise the shared one someone else is planning (or planned)
+  const own=wm.mode==='measure',R=own?null:wmSharedRoute(),show=own||(R&&R.s.length&&wm.routeHidden!==wmRouteSig(R));
+  const panel=document.getElementById('wm-meas'),wrap=document.getElementById('wm-wrap');
+  panel.classList.toggle('on',!!show);panel.classList.toggle('ro',!own);wrap.classList.toggle('routeview',!!show&&!own);
+  if(!own)wm.meas=show?R.s.map(p=>[+p[0],+p[1]]):[];
+  const follow=own?(document.getElementById('wm-m-roads')||{checked:true}).checked:(show?R.f!==false:true);
+  const mode=own?(wm.mmode||'foot'):(show&&WM_MODES[R.m]?R.m:'foot');
+  const who=document.getElementById('wm-m-who');
+  if(own)who.innerHTML='&#128225; Everyone can see this route live';
+  else if(show){const live=wmRouteLive(R);who.innerHTML=(live?'&#129517; <b>'+esc(R.who||'Someone')+'</b> is planning a route&hellip;':'&#129517; Route planned by <b>'+esc(R.who||'Someone')+'</b>');
+    document.getElementById('wm-m-wipe').style.display=(wm.dm||R.o===wmDevId())&&!(live&&R.o!==wmDevId())?'':'none';}
   const J=wmJourney(mode,follow);
   const d=J.route.length>1?'M'+J.route.map(p=>(+p[0]).toFixed(1)+','+(+p[1]).toFixed(1)).join(' L'):'';
   const ds=follow&&wm.meas.length>1?'M'+wm.meas.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L'):'';
@@ -3563,12 +3581,13 @@ function wmMeasureDraw(){
   wm.mgroups.forEach(gg=>{const e=document.createElement('div');e.className='wm-mdot'+(gg.n.length>1?' multi':'');e.textContent=gg.n.join('·');ov.appendChild(e);});
   const km=J.units*WM_KM_PER_UNIT,mi=km/WM_KM_PER_MI;
   const n=wm.meas.length;
-  document.getElementById('wm-m-km').textContent=n<2?(n?'Tap stop 2':'Tap the map to set stop 1'):`${Math.round(km).toLocaleString()} km · ${Math.round(mi).toLocaleString()} mi`;
+  document.getElementById('wm-m-km').textContent=n<2?(!own?(n?'1 stop so far':'No stops yet'):n?'Tap stop 2':'Tap the map to set stop 1'):`${Math.round(km).toLocaleString()} km · ${Math.round(mi).toLocaleString()} mi`;
   const fmt=d=>{if(d<1){const h=Math.max(1,Math.round(d*24));return h+(h===1?' hour':' hours');}const r=Math.round(d*10)/10;return r+(r===1?' day':' days');};
   document.querySelectorAll('#wm-m-modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
   const C=wmClim();
   let rows=`<div class="row wm-m-clim"><span>${WL.seasons[C.season]} · ${WL.weather[C.weather]}</span><span><a href="#" id="wm-m-climlink">effects &rsaquo;</a></span></div>`;
-  if(n<2)rows+='<div class="row" style="color:#7a5a2c">Up to '+WM_MAX_STOPS+' stops. '+(follow?'Pick how you travel above.':'Straight-line distance.')+'</div>';
+  if(n<2&&!own)rows+='';
+  else if(n<2)rows+='<div class="row" style="color:#7a5a2c">Up to '+WM_MAX_STOPS+' stops. '+(follow?'Pick how you travel above.':'Straight-line distance.')+'</div>';
   else{
     rows+=Object.entries(WM_MODES).map(([k,M])=>{
       const j=k===mode?J:wmJourney(k,follow);
@@ -3576,12 +3595,66 @@ function wmMeasureDraw(){
     }).join('');
     rows+='<div class="wm-note" style="margin:6px 0 2px">Each stop, with the chance of an encounter per day (&#9876;)</div><div class="wm-legs">'+J.legs.map((l,i)=>`<div class="row"><span>Stop ${i+1} &rarr; ${i+2}</span><span>${l.ok?Math.round(l.len*WM_KM_PER_UNIT)+' km · '+fmt(l.days):'no road route'} <b title="Encounter chance per day" style="color:${l.risk>=35?'#a02020':l.risk>=20?'#b06010':'#3a6a2a'}">&#9876;${l.risk}%</b></span></div>`+(l.dangers.length?`<div class="row wm-risk"><span style="color:#a02020">&nbsp;&nbsp;&#9888; ${l.dangers.map(x=>esc(x.n)).join(', ')}</span></div>`:'')).join('')+'</div>';
     if(!J.ok)rows+='<div class="row" style="color:#a02020">'+WM_MODES[mode].n+(mode==='cart'&&wmJourney('cart',true).legs.some(l=>!l.ok)&&(C.season==='winter'||C.weather==='snow')?' can\'t get through: snow has closed the roads. Shown as a straight dashed line.':' can\'t reach one of these stops by road; shown as a straight dashed line.')+'</div>';
-    if(n>=WM_MAX_STOPS)rows+='<div class="row" style="color:#7a5a2c">Stop limit reached ('+WM_MAX_STOPS+').</div>';
+    if(own&&n>=WM_MAX_STOPS)rows+='<div class="row" style="color:#7a5a2c">Stop limit reached ('+WM_MAX_STOPS+').</div>';
   }
   document.getElementById('wm-m-rows').innerHTML=rows;
   const cl=document.getElementById('wm-m-climlink');if(cl)cl.addEventListener('click',e=>{e.preventDefault();const was=wm.lens;wm.lens='climate';wmOpenLensInfo();wm.lens=was;});
   wmRender();
 }
+
+
+// ---------- shared route planner ----------
+// One person plans at a time. Their stops, travel mode and road setting go to Firebase as they work, and
+// every other screen draws the same route live. If they vanish without tapping Done, the lock lapses after 90s.
+const WM_ROUTE_TTL=90000;
+function wmDevId(){let d=null;try{d=localStorage.getItem('wp_dev');}catch(e){}if(!d){d='d'+Math.random().toString(36).slice(2,10);try{localStorage.setItem('wp_dev',d);}catch(e){}}return d;}
+function wmSharedRoute(){const R=wm.remote.route;if(!R||typeof R!=='object')return null;let st=R.s;if(st&&!Array.isArray(st))st=Object.keys(st).sort((a,b)=>a-b).map(k=>st[k]);st=(st||[]).filter(p=>p&&p.length>=2&&isFinite(+p[0])&&isFinite(+p[1])).slice(0,WM_MAX_STOPS);return Object.assign({},R,{s:st});}
+function wmRouteLive(R){return !!(R&&R.live&&Date.now()-(+R.t||0)<WM_ROUTE_TTL);}
+function wmRouteSig(R){return JSON.stringify([R.s,R.m,R.f!==false]);}
+function wmMyName(){
+  if(wm.dm)return 'The DM';
+  let n='';try{n=localStorage.getItem('wp_name')||'';}catch(e){}
+  if(!n){n=(prompt('Your name (shown to everyone while you plan a route):','')||'').trim().slice(0,24)||'A player';try{localStorage.setItem('wp_name',n);}catch(e){}}
+  return n;}
+let wmRouteT=null;
+function wmRoutePublish(now){
+  if(wm.mode!=='measure')return;
+  clearTimeout(wmRouteT);
+  const go=()=>{const R={o:wmDevId(),who:wm.routeWho||'Someone',s:wm.meas.map(p=>[+(+p[0]).toFixed(1),+(+p[1]).toFixed(1)]),m:wm.mmode||'foot',f:(document.getElementById('wm-m-roads')||{checked:true}).checked,live:wm.mode==='measure'?1:0,t:Date.now()};
+    wm.remote.route=R;wm.routeHidden=null;wmPut('route',R);};
+  if(now)go();else wmRouteT=setTimeout(go,150);
+}
+function wmRouteStart(){
+  const R=wmSharedRoute();
+  if(R&&wmRouteLive(R)&&R.o!==wmDevId()){
+    if(!wm.dm){wmHint((R.who||'Someone')+' is planning a route. Wait until they tap Done.',2600);return;}
+    if(!confirm((R.who||'Someone')+' is planning a route right now. Take over?'))return;
+  }
+  wm.routeWho=wmMyName();
+  wmSetMode('measure');
+  // carry on from the shared route if there is one, so the group can build it together
+  if(R&&R.s.length){wm.meas=R.s.map(p=>[+p[0],+p[1]]);if(WM_MODES[R.m])wm.mmode=R.m;const cb=document.getElementById('wm-m-roads');if(cb)cb.checked=R.f!==false;}
+  wm.routeStartT=Date.now();
+  wmMeasureDraw();wmRoutePublish(true);
+  clearInterval(wm.routeBeat);wm.routeBeat=setInterval(()=>{if(wm.mode==='measure')wmRoutePublish(true);},30000);
+}
+function wmRouteDone(){
+  if(wm.mode!=='measure'){wmSetMode(null);return;}
+  clearTimeout(wmRouteT);clearInterval(wm.routeBeat);
+  const R={o:wmDevId(),who:wm.routeWho||'Someone',s:wm.meas.map(p=>[+(+p[0]).toFixed(1),+(+p[1]).toFixed(1)]),m:wm.mmode||'foot',f:(document.getElementById('wm-m-roads')||{checked:true}).checked,live:0,t:Date.now()};
+  const empty=!R.s.length;wm.remote.route=empty?null:R;wmPut('route',empty?null:R);wmSetMode(null);
+}
+// called whenever the map data arrives from Firebase
+function wmRouteRemote(){
+  const R=wmSharedRoute();
+  if(wm.mode==='measure'){
+    // someone else (the DM) took over after we started
+    if(R&&wmRouteLive(R)&&R.o!==wmDevId()&&(+R.t||0)>(wm.routeStartT||0)){clearInterval(wm.routeBeat);wmSetMode(null);wmHint((R.who||'Someone')+' took over the route planner',2600);}
+    return;}
+  wmMeasureDraw();
+}
+setInterval(()=>{if(wm.init&&wm.mode!=='measure'&&wm.remote.route&&document.body.classList.contains('wm-on'))wmMeasureDraw();},30000);   // lets a stale "planning…" label lapse
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&wm.mode==='measure')wmRoutePublish(true);});
 
 // ---------- search ----------
 function wmSearch(q){
@@ -3686,8 +3759,9 @@ function wmSyncStatus(live,txt){const s=document.getElementById('wm-sync');s.cla
 function wmApplyRemote(){try{localStorage.setItem('wp_worldmap',JSON.stringify(wm.remote));}catch(e){}if(!wm.remote.unlocks)wm.remote.unlocks={};
   // climate or reveals changed: rebuild routes and the lens drawing
   const sig=JSON.stringify(wm.remote.climate||null)+'|'+Object.keys(wm.remote.unlocks).filter(k=>k.startsWith('lens_')&&wm.remote.unlocks[k]&&wm.remote.unlocks[k].v).sort().join(',');
-  if(sig!==wm.lensSig){wm.lensSig=sig;WM_CLEAR_GRAPHS();if(wm.init)wmLensDraw();if(wm.mode==='measure')wmMeasureDraw();
+  if(sig!==wm.lensSig){wm.lensSig=sig;WM_CLEAR_GRAPHS();if(wm.init){wmLensDraw();wmMeasureDraw();}
     if(wm.sel&&wm.sel.type==='lens'&&WM_HIDDEN_LENS[wm.sel.l]&&!wmItemOpen(wm.sel.id)){wmCloseCard();}}
+  const rsig=JSON.stringify(wm.remote.route||null);if(rsig!==wm.routeSigSeen){wm.routeSigSeen=rsig;if(wm.init)wmRouteRemote();}
   wmRender();const ae=document.activeElement&&document.activeElement.id||'';if(wm.sel&&ae!=='wm-cq'&&!ae.startsWith('wm-cs-'))wmRenderCard();}
 function wmSetPath(path,data){
   if(path==='/'||path===''){wm.remote=Object.assign({pin:null,unlocks:{}},data||{});return;}
